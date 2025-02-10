@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"art-decoder/cmd"
 )
 
 func main() {
@@ -12,17 +13,19 @@ func main() {
 		os.Exit(1)
 	}
 
-	// Read the input from command line
+	// Read input from command line
 	input := os.Args[1]
 
-	// Placeholder for actual decoding logic
-	decoded := decode(input)
+	// Decode input
+	decoded, err := cmd.Decode(input)
+	if err != nil {
+		fmt.Println("\nError\n")
+		fmt.Println(err, "\n")
+		os.Exit(1)
+	}
 
-	// Print the result
+	// Print decoded output
 	fmt.Println(decoded)
 }
 
-// Placeholder function for decoding (to be implemented later)
-func decode(input string) string {
-	return "Decoded result for: " + input
-}
+
