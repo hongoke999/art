@@ -8,64 +8,76 @@ import (
 )
 
 // Decode expands encoded sequences like "[5 #]" → "#####"
+// Now supports multi-line input.
 func Decode(input string) (string, error) {
 	var output strings.Builder
 
 	// Regular expression to find patterns like "[5 #]"
 	re := regexp.MustCompile(`\[(\d+) (.*?)\]`)
 
-	// Track unprocessed part of input
-	cursor := 0
+	// Split input into lines for processing
+	lines := strings.Split(input, "\n")
 
-	// Iterate through all matches
-	matches := re.FindAllStringSubmatchIndex(input, -1)
+	for i, line := range lines {
+		var lineOutput strings.Builder
+		cursor := 0
 
-	// Detect unbalanced brackets
-	openBrackets := strings.Count(input, "[")
-	closeBrackets := strings.Count(input, "]")
-	if openBrackets != closeBrackets {
-		return "", fmt.Errorf("Invalid format: unbalanced brackets")
-	}
-
-	// Detect invalid sequences
-	invalidPattern := regexp.MustCompile(`\[.*?\]`) // Detects anything inside square brackets
-	invalidMatches := invalidPattern.FindAllString(input, -1)
-
-	for _, invalid := range invalidMatches {
-		if !re.MatchString(invalid) { // If a bracketed section doesn't match the expected pattern
-			return "", fmt.Errorf("Invalid format: %s", invalid)
-		}
-	}
-
-	// Process valid sequences
-	for _, match := range matches {
-		// Append content before match
-		output.WriteString(input[cursor:match[0]])
-
-		// Extract repeat count and character sequence
-		countStr := input[match[2]:match[3]]
-		repeatSeq := input[match[4]:match[5]]
-
-		// Ensure repeat sequence is not empty
-		if repeatSeq == "" {
-			return "", fmt.Errorf("Invalid format: missing repeat sequence in %s", input[match[0]:match[1]])
+		// Validate unbalanced brackets
+		openBrackets := strings.Count(line, "[")
+		closeBrackets := strings.Count(line, "]")
+		if openBrackets != closeBrackets {
+			return "", fmt.Errorf("Invalid format: unbalanced brackets")
 		}
 
-		// Convert count to integer
-		count, err := strconv.Atoi(countStr)
-		if err != nil {
-			return "", fmt.Errorf("Error parsing number: %s", countStr)
+		// Detect invalid sequences
+		invalidPattern := regexp.MustCompile(`\[.*?\]`)
+		invalidMatches := invalidPattern.FindAllString(line, -1)
+
+		for _, invalid := range invalidMatches {
+			if !re.MatchString(invalid) {
+				return "", fmt.Errorf("Invalid format: %s", invalid)
+			}
 		}
 
-		// Repeat the sequence
-		output.WriteString(strings.Repeat(repeatSeq, count))
+		// Process valid sequences
+		matches := re.FindAllStringSubmatchIndex(line, -1)
+		for _, match := range matches {
+			// Append content before match
+			lineOutput.WriteString(line[cursor:match[0]])
 
-		// Move cursor forward
-		cursor = match[1]
+			// Extract repeat count and character sequence
+			countStr := line[match[2]:match[3]]
+			repeatSeq := line[match[4]:match[5]]
+
+			// Ensure repeat sequence is not empty
+			if repeatSeq == "" {
+				return "", fmt.Errorf("Invalid format: missing repeat sequence in %s", input[match[0]:match[1]])
+			}
+
+			// Convert count to integer
+			count, err := strconv.Atoi(countStr)
+			if err != nil {
+				return "", fmt.Errorf("Error parsing number: %s", countStr)
+			}
+
+			// Repeat the sequence
+			lineOutput.WriteString(strings.Repeat(repeatSeq, count))
+
+			// Move cursor forward
+			cursor = match[1]
+		}
+
+		// Append remaining part of the line
+		lineOutput.WriteString(line[cursor:])
+
+		// Append processed line to output
+		output.WriteString(lineOutput.String())
+
+		// Preserve newlines
+		if i < len(lines)-1 {
+			output.WriteString("\n")
+		}
 	}
-
-	// Append remaining part of input
-	output.WriteString(input[cursor:])
 
 	return output.String(), nil
 }

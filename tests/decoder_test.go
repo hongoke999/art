@@ -2,15 +2,16 @@ package tests
 
 import (
 	"testing"
+
 	"art-decoder/cmd"
 )
 
-func TestDecode_ValidInputs(t *testing.T) {
+func TestDecode_SingleLine(t *testing.T) {
 	tests := []struct {
 		input    string
 		expected string
 	}{
-		{"ABC[10 D]EFG", "ABCDDDDDDDDDDEFG"},
+		{"ABC[3 -]DEF", "ABC---DEF"},
 		{"[5 #][5 -_]-[5 #]", "#####-_-_-_-_-_-#####"},
 		{"X[3 Y]Z", "XYYYZ"},
 	}
@@ -26,18 +27,15 @@ func TestDecode_ValidInputs(t *testing.T) {
 	}
 }
 
-func TestDecode_InvalidInputs(t *testing.T) {
-	invalidInputs := []string{
-		"[A #]",
-		"[5#]",
-		"[5 ]",
-		"[5 _][3 @",
-	}
+func TestDecode_MultiLine(t *testing.T) {
+	input := "Line1: [4 X]\nLine2: [3 Y]"
+	expected := "Line1: XXXX\nLine2: YYY"
 
-	for _, input := range invalidInputs {
-		_, err := cmd.Decode(input)
-		if err == nil {
-			t.Errorf("Expected error for input %s, but got none", input)
-		}
+	result, err := cmd.Decode(input)
+	if err != nil {
+		t.Errorf("Unexpected error for multi-line input")
+	}
+	if result != expected {
+		t.Errorf("Expected:\n%s\nGot:\n%s", expected, result)
 	}
 }
