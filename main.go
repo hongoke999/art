@@ -29,7 +29,7 @@ func main() {
 	var input string
 	if multiLine {
 		// Read from standard input (multi-line mode)
-		fmt.Println("Enter multi-line encoded text (Ctrl+D to finish):")
+		fmt.Println("Enter multi-line encoded text [Ctrl+D (Linux/macOS) or Ctrl+Z + Enter (Windows) to finish]:")
 		scanner := bufio.NewScanner(os.Stdin)
 		var lines []string
 		for scanner.Scan() {
