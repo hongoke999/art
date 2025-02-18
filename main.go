@@ -21,30 +21,45 @@ func main() {
 
 	// Check is the argument is file path
 	if isFilePath(path) {
-		fmt.Println("Valid file path:", path)
+		// Read the input file
+		file, err := os.Open(path)
+		if err != nil {
+			fmt.Println("Error opening file:", err)
+			return
+		}
+		defer file.Close()
+
+		reader := bufio.NewReader(file)
+		buffer := make([]byte, 5) // Read 1KB chunks
+
+		for {
+			n, err := reader.Read(buffer)
+			if err != nil {
+				break // EOF or error
+			}
+			input += string(buffer[:n]) // Print the chunk
+		}
 	} else {
-		// fmt.Println("Not a valid file path.", path)
-		
+
 		input = getMultiLineInputString(os.Args)
 
-		// Check for decoding or encoding mode
-		if containsBrackets(os.Args[1]) || containsBrackets(input) {
-			decoded, err := cmd.Decode(input)
-			if err != nil {
-				// fmt.Println("Error")
-				fmt.Println(err)
-				return
-			} else {
-				fmt.Println(decoded)
-				// return
-			}
-		} else {
-			encoded := cmd.Encode(input)
-			fmt.Println(encoded)
-		}
 	}
 
-	
+	// Check for decoding or encoding mode
+	if containsBrackets(input) {
+		decoded, err := cmd.Decode(input)
+		if err != nil {
+			// fmt.Println("Error")
+			fmt.Println(err)
+			return
+		} else {
+			fmt.Println(decoded)
+			// return
+		}
+	} else {
+		encoded := cmd.Encode(input)
+		fmt.Println(encoded)
+	}	
 }
 // ***********************************************************************************************************************************************
 
