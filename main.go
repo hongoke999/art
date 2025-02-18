@@ -10,22 +10,60 @@ import (
 
 func main() {		
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run . [--encode|--decode] \"INPUT\" --multi-line <optional>")
+		fmt.Println("Usage: go run . \"INPUT\" OR go run . --multi-line <optional>")
 		return
 	}
 	
-	// Check for multi-line flag
+	// Input can come from CLI arguments as a string, file path OR from stdin as multi-line
 	var input string
-	multiLine := false
-	inputArgs := os.Args[1:]
+
+	path := os.Args[1]
+
+	// Check is the argument is file path
+	if isFilePath(path) {
+		fmt.Println("Valid file path:", path)
+	} else {
+		// fmt.Println("Not a valid file path.", path)
+		
+		input = getMultiLineInputString(os.Args)
+
+		// Check for decoding or encoding mode
+		if containsBrackets(os.Args[1]) || containsBrackets(input) {
+			decoded, err := cmd.Decode(input)
+			if err != nil {
+				// fmt.Println("Error")
+				fmt.Println(err)
+				return
+			} else {
+				fmt.Println(decoded)
+				// return
+			}
+		} else {
+			encoded := cmd.Encode(input)
+			fmt.Println(encoded)
+		}
+	}
+
+	
+}
+// ***********************************************************************************************************************************************
+
+
+func getMultiLineInputString(path []string) string {		
+	var input string
+	// Check for multi-line flag
+	isMultiLine := false
+	// inputArgs := os.Args[1:]
+	inputArgs := path[1:]
+
 
 	if inputArgs[len(inputArgs)-1] == "--multi-line" {
-		multiLine = true
+		isMultiLine = true
 		inputArgs = inputArgs[1:]
 	} 
 
 	// Read input
-	if multiLine {
+	if isMultiLine {
 		// Read from standard input (multi-line mode)
 		fmt.Println("Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):")
 		scanner := bufio.NewScanner(os.Stdin)
@@ -36,32 +74,24 @@ func main() {
 		input = strings.Join(lines, "\n")
 	} else {
 		// Read from command-line argument
-		input = inputArgs[1]
+		input = inputArgs[0]  
 		// Convert literal "\n" to actual newlines
 		input = strings.ReplaceAll(input, `\n`, "\n")
 	}
-
-	// Check for decoding mode
-	if os.Args[1] == "--decode" {
-		decoded, err := cmd.Decode(input)
-		if err != nil {
-			// fmt.Println("Error")
-			fmt.Println(err)
-			return
-		} else {
-			fmt.Println(decoded)
-			// return
-		}
-	}
-
-	// Check for encoding mode
-	if os.Args[1] == "--encode" {
-		encoded := cmd.Encode(input)
-		fmt.Println(encoded)
-		// return
-	}
+	return input
 }
 
+func isFilePath(path string) bool {
+	info, err := os.Stat(path)
+	if err != nil {
+		return false // File does not exist or an error occurred
+	}
+	return !info.IsDir() // Ensure it's a file, not a directory
+}
+
+func containsBrackets(s string) bool {
+	return strings.Contains(s, "[") && strings.Contains(s, "]")
+}
 
 
 
