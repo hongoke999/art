@@ -30,7 +30,7 @@ func main() {
 		defer file.Close()
 
 		reader := bufio.NewReader(file)
-		buffer := make([]byte, 5) // Read 1KB chunks
+		buffer := make([]byte, 1024) // Read 1KB chunks
 
 		for {
 			n, err := reader.Read(buffer)
