@@ -1,19 +1,20 @@
 package main
 
 import (
+	"art-decoder/cmd"
+	"bufio"
 	"fmt"
 	"os"
-	"bufio"
 	"strings"
-	"art-decoder/cmd"
+	"unicode"
 )
 
-func main() {		
+func main() {
 	if len(os.Args) < 2 {
 		fmt.Println("Usage: go run . \"INPUT\" OR go run . --multi-line <optional>")
 		return
 	}
-	
+
 	// Input can come from CLI arguments as a string, file path OR from stdin as multi-line
 	var input string
 
@@ -59,23 +60,22 @@ func main() {
 	} else {
 		encoded := cmd.Encode(input)
 		fmt.Println(encoded)
-	}	
+	}
 }
+
 // ***********************************************************************************************************************************************
 
-
-func getMultiLineInputString(path []string) string {		
+func getMultiLineInputString(path []string) string {
 	var input string
 	// Check for multi-line flag
 	isMultiLine := false
 	// inputArgs := os.Args[1:]
 	inputArgs := path[1:]
 
-
 	if inputArgs[len(inputArgs)-1] == "--multi-line" {
 		isMultiLine = true
 		inputArgs = inputArgs[1:]
-	} 
+	}
 
 	// Read input
 	if isMultiLine {
@@ -89,7 +89,7 @@ func getMultiLineInputString(path []string) string {
 		input = strings.Join(lines, "\n")
 	} else {
 		// Read from command-line argument
-		input = inputArgs[0]  
+		input = inputArgs[0]
 		// Convert literal "\n" to actual newlines
 		input = strings.ReplaceAll(input, `\n`, "\n")
 	}
@@ -105,16 +105,15 @@ func isFilePath(path string) bool {
 }
 
 func containsBrackets(s string) bool {
-	return strings.Contains(s, "[") && strings.Contains(s, "]")
+	return strings.Contains(s, "[") && strings.Contains(s, "]") && containsNumbers(s)
 }
 
-
-
-
-
-
-
-
-
-
-
+// Function to check if a string contains any numbers
+func containsNumbers(s string) bool {
+	for _, char := range s {
+		if unicode.IsDigit(char) {
+			return true
+		}
+	}
+	return false
+}

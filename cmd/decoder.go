@@ -43,18 +43,18 @@ func Decode(input string) (string, error) {
 
 			// Ensure repeat sequence is not empty
 			if repeatSeq == "" {
-				return "", fmt.Errorf("Error: missing repeat sequence in %s", line[match[0]:match[1]])
+				return "", fmt.Errorf("error: missing repeat sequence in %s", line[match[0]:match[1]])
 			}
 
 			// Ensure no nested brackets allowed
 			if hasNestedBrackets(line) {
-				return "", fmt.Errorf("Error: nested brackets not allowed")
+				return "", fmt.Errorf("error: nested brackets not allowed")
 			}
 
 			// Convert count to integer
 			count, err := parseValidNumber(countStr)
 			if err != nil {
-				return "", fmt.Errorf("Invalid number format in %q: %w", line, err)
+				return "", fmt.Errorf("invalid number format in %q: %w", line, err)
 			}
 
 			// Repeat the sequence
@@ -90,11 +90,11 @@ func validateBrackets(line string) error {
 			stack--
 		}
 		if stack < 0 {
-			return fmt.Errorf("Error: unbalanced brackets \"[\"", line)
+			return fmt.Errorf("error: unbalanced brackets \"[\" - %v", line)
 		}
 	}
 	if stack != 0 {
-		return fmt.Errorf("Error: unbalanced brackets \"]\"", line)
+		return fmt.Errorf("error: unbalanced brackets \"]\" - %v", line)
 	}
 	return nil
 }
@@ -153,27 +153,27 @@ func catchInvalidSequences(str string, re *regexp.Regexp) (string, error) {
 	for _, invalid := range invalidMatches {
 		if !re.MatchString(invalid) {			
 			if specificInvalidPatterns[0].MatchString(invalid) {
-				return "", fmt.Errorf("Error: %s is not a number", invalid[strings.Index(invalid, "[")+1:strings.Index(invalid, " ")]) 
+				return "", fmt.Errorf("error: %s is not a number", invalid[strings.Index(invalid, "[")+1:strings.Index(invalid, " ")]) 
 			}
 			if specificInvalidPatterns[1].MatchString(invalid) {
-				return "", fmt.Errorf("Error: empty repeat sequence")
+				return "", fmt.Errorf("error: empty repeat sequence")
 			}
 			if specificInvalidPatterns[2].MatchString(invalid) {
-				return "", fmt.Errorf("Error: empty brackets")
+				return "", fmt.Errorf("error: empty brackets")
 			}
 			if specificInvalidPatterns[3].MatchString(invalid) {
-				return "", fmt.Errorf("Error: no space inside brackets")
+				return "", fmt.Errorf("error: no space inside brackets")
 			}
 			if specificInvalidPatterns[4].MatchString(invalid) {
-				return "", fmt.Errorf("Error: missing space between number and sequence")
+				return "", fmt.Errorf("error: missing space between number and sequence")
 			}
 			if specificInvalidPatterns[5].MatchString(invalid) {
-				return "", fmt.Errorf("Error: missing repeat count")
+				return "", fmt.Errorf("error: missing repeat count")
 			}
 			if specificInvalidPatterns[6].MatchString(invalid) {
-				return "", fmt.Errorf("Error: %s must be positive number", invalid[strings.Index(invalid, "[")+1:strings.Index(invalid, " ")])
+				return "", fmt.Errorf("error: %s must be positive number", invalid[strings.Index(invalid, "[")+1:strings.Index(invalid, " ")])
 			}
-			return "", fmt.Errorf("Invalid format: %s", invalid)
+			return "", fmt.Errorf("invalid format: %s", invalid)
 		}
 	}
 	return "", nil
