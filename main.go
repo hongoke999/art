@@ -16,7 +16,7 @@ func main() {
 	}
 
 	// Input can come from CLI arguments as a string, file path OR from stdin as multi-line
-	var input string
+	var input []string
 
 	path := os.Args[1]
 
@@ -30,15 +30,15 @@ func main() {
 		}
 		defer file.Close()
 
-		reader := bufio.NewReader(file)
-		buffer := make([]byte, 1024) // Read 1KB chunks
+		scanner := bufio.NewScanner(file)
+		var line string
+		for scanner.Scan() { // Read line by line
+			line = scanner.Text()
+			input = append(input, line)
+		}
 
-		for {
-			n, err := reader.Read(buffer)
-			if err != nil {
-				break // EOF or error
-			}
-			input += string(buffer[:n]) // Print the chunk
+		if err := scanner.Err(); err != nil {
+			panic(err)
 		}
 	} else {
 
@@ -47,8 +47,9 @@ func main() {
 	}
 
 	// Check for decoding or encoding mode
-	if containsBrackets(input) {
-		decoded, err := cmd.Decode(input)
+	for _, inp := range input {
+		if containsBrackets(inp) {
+		decoded, err := cmd.Decode(inp)
 		if err != nil {
 			// fmt.Println("Error")
 			fmt.Println(err)
@@ -58,15 +59,16 @@ func main() {
 			// return
 		}
 	} else {
-		encoded := cmd.Encode(input)
+		encoded := cmd.Encode(inp)
 		fmt.Println(encoded)
+	}
 	}
 }
 
 // ***********************************************************************************************************************************************
 
-func getMultiLineInputString(path []string) string {
-	var input string
+func getMultiLineInputString(path []string) []string {
+	var input []string
 	// Check for multi-line flag
 	isMultiLine := false
 	// inputArgs := os.Args[1:]
@@ -86,12 +88,13 @@ func getMultiLineInputString(path []string) string {
 		for scanner.Scan() {
 			lines = append(lines, scanner.Text())
 		}
-		input = strings.Join(lines, "\n")
+		// input = strings.Join(lines, "\n")
+		input = append(input, lines...)
 	} else {
 		// Read from command-line argument
-		input = inputArgs[0]
+		input = append(input, inputArgs[0])
 		// Convert literal "\n" to actual newlines
-		input = strings.ReplaceAll(input, `\n`, "\n")
+		input[0] = strings.ReplaceAll(input[0], `\n`, "\n")
 	}
 	return input
 }

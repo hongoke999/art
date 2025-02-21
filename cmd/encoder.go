@@ -1,8 +1,8 @@
 package cmd
 
 import (
-	"strings"
 	"fmt"
+	"strings"
 )
 
 // Function to encode repeated patterns
@@ -36,7 +36,7 @@ func Encode(input string) string {
 		}
 
 		// If a repeating pattern was found, encode it
-		if maxLen > 2 {
+		if maxLen > 1 {
 			result = append(result, fmt.Sprintf("[%d %s]", repeatCount, selectedPattern))
 			i += maxLen
 		} else {
