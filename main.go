@@ -5,8 +5,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"regexp"
 	"strings"
-	"unicode"
 )
 
 func main() {
@@ -48,7 +48,7 @@ func main() {
 
 	// Check for decoding or encoding mode
 	for _, inp := range input {
-		if containsBrackets(inp) {
+		if detectDecoded(inp) {
 		decoded, err := cmd.Decode(inp)
 		if err != nil {
 			// fmt.Println("Error")
@@ -107,16 +107,22 @@ func isFilePath(path string) bool {
 	return !info.IsDir() // Ensure it's a file, not a directory
 }
 
-func containsBrackets(s string) bool {
-	return strings.Contains(s, "[") && strings.Contains(s, "]") && containsNumbers(s)
-}
+// func containsBrackets(s string) bool {
+// 	return strings.Contains(s, "[") && strings.Contains(s, "]") && containsNumbers(s)
+// }
 
 // Function to check if a string contains any numbers
-func containsNumbers(s string) bool {
-	for _, char := range s {
-		if unicode.IsDigit(char) {
-			return true
-		}
-	}
-	return false
+// func containsNumbers(s string) bool {
+// 	for _, char := range s {
+// 		if unicode.IsDigit(char) {
+// 			return true
+// 		}
+// 	}
+// 	return false
+// }
+
+func detectDecoded(input string) bool {
+	re := regexp.MustCompile(`\[\d+\s+[^]]+\]`)
+	match := re.FindString(input)
+	return match != ""
 }

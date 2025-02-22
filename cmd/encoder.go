@@ -5,18 +5,17 @@ import (
 	"strings"
 )
 
-// Function to encode repeated patterns
+// Function to encode repeated patterns with a maximum pattern length of 2
 func Encode(input string) string {
 	var result []string
 	n := len(input)
 
 	for i := 0; i < n; {
-		// Check for longest repeating sequence
 		var maxLen, repeatCount int
 		var selectedPattern string
 
-		// Try different pattern lengths
-		for length := 1; length <= (n-i)/2; length++ {
+		// Try pattern lengths of 1 and 2 only
+		for length := 1; length <= 2 && i+length <= n; length++ {
 			pattern := input[i : i+length]
 			count := 1
 			start := i + length
@@ -45,9 +44,9 @@ func Encode(input string) string {
 			i++
 		}
 	}
-
 	return strings.Join(result, "")
 }
+
 
 // // Encode compresses repeated characters into a compact format.
 // func Encode(input string) string {
