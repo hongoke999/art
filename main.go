@@ -48,16 +48,16 @@ func main() {
 
 	// Check for decoding or encoding mode
 	for _, inp := range input {
-		if detectDecoded(inp) {
-		decoded, err := cmd.Decode(inp)
-		if err != nil {
-			// fmt.Println("Error")
-			fmt.Println(err)
-			return
-		} else {
-			fmt.Println(decoded)
-			// return
-		}
+		if isEncoded(inp) {
+			decoded, err := cmd.Decode(inp)
+			if err != nil {
+				// fmt.Println("Error")
+				fmt.Println(err)
+				return
+			} else {
+				fmt.Println(decoded)
+				// return
+			}
 	} else {
 		encoded := cmd.Encode(inp)
 		fmt.Println(encoded)
@@ -121,8 +121,9 @@ func isFilePath(path string) bool {
 // 	return false
 // }
 
-func detectDecoded(input string) bool {
-	re := regexp.MustCompile(`\[\d+\s+[^]]+\]`)
+// Check if [5 #] pattern exist in a string
+func isEncoded(input string) bool {
+	re := regexp.MustCompile(`\[\d+\s+[^]]+\]`) 
 	match := re.FindString(input)
 	return match != ""
 }
