@@ -5,7 +5,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"regexp"
 	"strings"
 )
 
@@ -46,13 +45,18 @@ func main() {
 
 	}
 
+	isEncoded := true
+	if (len(os.Args) > 1 && os.Args[1] == "--encode") || (len(os.Args) > 2 && os.Args[2] == "--encode") {
+		isEncoded = false
+	}
+
 	// Check for decoding or encoding mode
 	for _, inp := range input {
-		if isEncoded(inp) {
+		if isEncoded {			// isEncoded(inp)
 			decoded, err := cmd.Decode(inp)
 			if err != nil {
-				// fmt.Println("Error")
-				fmt.Println(err)
+				fmt.Println("\nError")
+				// fmt.Println(err)
 				return
 			} else {
 				fmt.Println(decoded)
@@ -107,23 +111,9 @@ func isFilePath(path string) bool {
 	return !info.IsDir() // Ensure it's a file, not a directory
 }
 
-// func containsBrackets(s string) bool {
-// 	return strings.Contains(s, "[") && strings.Contains(s, "]") && containsNumbers(s)
-// }
-
-// Function to check if a string contains any numbers
-// func containsNumbers(s string) bool {
-// 	for _, char := range s {
-// 		if unicode.IsDigit(char) {
-// 			return true
-// 		}
-// 	}
-// 	return false
-// }
-
 // Check if [5 #] pattern exist in a string
-func isEncoded(input string) bool {
-	re := regexp.MustCompile(`\[\d+\s+[^]]+\]`) 
-	match := re.FindString(input)
-	return match != ""
-}
+// func isEncoded(input string) bool {
+// 	re := regexp.MustCompile(`\[\d+\s+[^]]+\]`) 
+// 	match := re.FindString(input)
+// 	return match != ""
+// }

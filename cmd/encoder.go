@@ -35,7 +35,7 @@ func Encode(input string) string {
 		}
 
 		// If a repeating pattern was found, encode it
-		if maxLen > 1 {
+		if maxLen > 2 {
 			result = append(result, fmt.Sprintf("[%d %s]", repeatCount, selectedPattern))
 			i += maxLen
 		} else {
