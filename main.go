@@ -2,7 +2,7 @@ package main
 
 import (
 	"art-decoder/cmd"
-	"art-decoder/helpers"
+	"art-decoder/ioutils"
 	"bufio"
 	"fmt"
 	"os"
@@ -20,7 +20,7 @@ func main() {
 	path := os.Args[1]
 
 	// Check is the argument is file path
-	if helpers.IsFilePath(path) {
+	if ioutils.IsFilePath(path) {
 		// Read the input file
 		file, err := os.Open(path)
 		if err != nil {
@@ -43,7 +43,7 @@ func main() {
 		}
 	} else {
 		// get the input from the console single line OR multi line
-		input = helpers.GetMultiLineInput(os.Args)
+		input = ioutils.GetMultiLineInput(os.Args)
 	}
 
 	isEncoded := true
