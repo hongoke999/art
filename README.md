@@ -106,3 +106,21 @@ This project is open-source and available under the MIT License.
 This `README.md` provides a clear introduction, installation steps, usage instructions, error handling details, and future enhancement possibilities. Let me know if you'd like to tweak anything further! 🚀
 
 ```
+
+decode:
+go run . "[5 #]$$[6 *#]"
+
+decode multi-line:
+go run . --multi-line
+
+decode mulit-line inline:
+go run . "[5 #]RR\nT[6 *#]"
+
+encode:
+go run . "&_#_#_#_#_#_#" --encode
+
+encode multi-line:
+go run . --encode --multi-line
+
+encode multi-line inline:
+go run . "&_#_#_#\n_#_#_#" --encode
