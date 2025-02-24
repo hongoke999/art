@@ -12,7 +12,7 @@ func isMultiLine(args []string) (bool, []string) {
 	inputArgs := args[1:]
 
 	// Ensure the --multi-line flag is the last argument
-	if args[len(args)-1] == "--multi-line" {
+	if args[1] == "--multi-line" {
 		isMultiLine = true
 		inputArgs = inputArgs[1:]
 	}

@@ -81,7 +81,7 @@ $ go run . "#####-_-_-\n_-_-_-#####" --encode
 To encode multi line art:
 
 ```sh
-$ go run . --encode --multi-line
+$ go run . --multi-line --encode
 Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
                    __ooooooooo__
               oOOOOOOOOOOOOOOOOOOOOOo
@@ -114,6 +114,12 @@ $ go run . "inputs/cats.art.txt" --encode
 ```
 
 ### **Help**
+
+```sh
+go run .
+```
+
+or
 
 ```sh
 go run . -h

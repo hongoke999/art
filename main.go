@@ -8,9 +8,23 @@ import (
 	"os"
 )
 
+const (
+	Reset  = "\033[0m"
+	Green  = "\033[32m"
+	Cyan 	 = "\033[36m"
+	Yellow = "\033[33m"
+)
+
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run . \"INPUT\" OR go run . --multi-line <optional>")
+	if len(os.Args) < 2 || os.Args[1] == "-h" {
+		fmt.Printf("\nDecode Usage:\n")
+		fmt.Printf("go run . %s\"encoded string\"%s\n", Green, Reset)
+		fmt.Printf("go run . %s--multi-line%s\n", Cyan, Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s\n", Yellow, Reset)
+		fmt.Printf("\nEncode Usage:\n")
+		fmt.Printf("go run . %s\"<decoded string>\"%s --encode\n", Green, Reset)
+		fmt.Printf("go run . %s--multi-line%s --encode\n", Cyan, Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s --encode\n\n", Yellow, Reset)
 		return
 	}
 
@@ -47,7 +61,7 @@ func main() {
 	}
 
 	isEncoded := true
-	if (len(os.Args) > 1 && os.Args[1] == "--encode") || (len(os.Args) > 2 && os.Args[2] == "--encode") {
+	if os.Args[len(os.Args)-1] == "--encode" {
 		isEncoded = false
 	}
 
