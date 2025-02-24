@@ -8,7 +8,7 @@ _A command-line tool for encoding and decoding art data into text-based represen
 
 ## **🚀 Features**
 
-✔️ Decode encoded text back into a readable art representation  
+✔️ Decode encoded text into a readable art representation  
 ✔️ Encode structured art data into a compact text format  
 ✔️ Robust error handling for invalid inputs  
 ✔️ CLI-friendly with user-friendly options
@@ -17,19 +17,19 @@ _A command-line tool for encoding and decoding art data into text-based represen
 
 ### **Decoding Art**
 
-To decode an encoded string:
+To decode a single line encoded text:
 
 ```sh
 $ go run . "ABC[10 D]EFG"
 ```
 
-To decode an encoded multi line string:
+To decode a single line encoded text to multi line output:
 
 ```sh
 $ go run . "ABC[10 D]\nEFG"
 ```
 
-To decode an encoded multi line art:
+To decode a multi line encoded text to text-based art:
 
 ```sh
 $ go run . --multi-line
@@ -49,7 +49,7 @@ Enter encoded text to be converted to text art.
 ^Z
 ```
 
-To decode encoded art from a text file:
+To decode encoded data from a text file to text-based art:
 
 ```sh
 $ go run . "inputs/lions.encoded.txt"
@@ -57,19 +57,19 @@ $ go run . "inputs/lions.encoded.txt"
 
 ### **Encoding Art**
 
-To encode a string of characters:
+To encode a single line text to a compressed format:
 
 ```sh
 $ go run . "#####-_-_-_-_-_-#####" --encode
 ```
 
-To encode multi line string:
+To encode a single line text to a multi line compressed format:
 
 ```sh
 $ go run . "#####-_-_-\n_-_-_-#####" --encode
 ```
 
-To encode multi line art:
+To encode multi line art to a compressed format:
 
 ```sh
 $ go run . --multi-line --encode
@@ -89,7 +89,7 @@ Enter text art to be encoded.
 ^Z
 ```
 
-To encode art from a text file:
+To encode art from a text file to a compressed format:
 
 ```sh
 $ go run . "inputs/cats.art.txt" --encode
