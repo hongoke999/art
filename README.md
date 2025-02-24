@@ -4,7 +4,7 @@ _A command-line tool for encoding and decoding art data into text-based represen
 
 ## **📜 Overview**
 
-`art-decoder` is a command-line tool designed in **Go** to convert encoded art data into text-based art. It provides an efficient way to generate large text-based images while minimizing manual repetition. The tool supports both decoding and encoding functionalities, allowing users to expand shorthand descriptions into full text-based images and compress existing text art into a compact format.
+`art-decoder` is a command-line tool written in **Go** that converts encoded art data into text-based art. It provides an efficient way to generate large text-based images while minimizing manual repetition. The tool supports both decoding and encoding functionalities, allowing users to expand shorthand descriptions into full text-based images and compress existing text art into a compact format.
 
 ## **🚀 Features**
 
