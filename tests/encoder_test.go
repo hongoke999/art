@@ -14,7 +14,7 @@ func TestEncode(t *testing.T) {
 	}{
 		// ✅ Test basic repeated characters
 		{"#####-----#####", "[5 #][5 -][5 #]"},
-		{"AABBBCCCCCCDDD", "AA[3 B][6 C][3 D]"},
+		{"AABBBCCCCCCDDD", "[2 A][3 B][6 C][3 D]"},
 
 		// ✅ Test single characters (should remain unchanged)
 		{"ABC", "ABC"},
