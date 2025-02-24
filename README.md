@@ -34,7 +34,7 @@ To decode an encoded multi line art:
 ```sh
 $ go run . --multi-line
 Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
-[19  ]__[9 o]__
+`[19  ]__[9 o]__
 [14  ]o[21 O]o
 [10  ]o[29 O]o
 [7  ]o[35 O]o
@@ -54,7 +54,7 @@ o[6 O] [35 O] [6 O]o
 [7  ]*[8 O]o  *[11 O]*  o[8 O]*
 [10  ]*[8 O]o[11  ]o[8 O]*
 [14  ]*[21 O]*
-[19  ]""[9 o]""
+[19  ]""[9 o]""`
 ^Z
 ```
 
