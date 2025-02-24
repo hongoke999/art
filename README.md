@@ -34,27 +34,14 @@ To decode an encoded multi line art:
 ```sh
 $ go run . --multi-line
 Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
-[19  ]__[9 o]__
-[14  ]o[21 O]o
-[10  ]o[29 O]o
-[7  ]o[35 O]o
-[5  ]o[39 O]o
-[3  ]o[43 O]o
-  o[11 O]*  *[14 O]*  *[12 O]o
- o[11 O][6  ][12 O][6  ][12 O]o
- o[12 O]o  o[14 O]o  o[13 O]o
-o[49 O]o
-o[4 O][5  ][31 O][5  ][4 O]o
-o[6 O] [35 O] [6 O]o
- *[5 O]  [33 O]  [5 O]*
- *[6 O]  *[29 O]*  [6 O]*
-  *[6 O]  *[27 O]*  [6 O]*
-[5  ]*[6 O]o  *[23 O]*  o[6 O]*
-[5  ]*[7 O]o  *[17 O]*  o[7 O]*
-[7  ]*[8 O]o  *[11 O]*  o[8 O]*
-[10  ]*[8 O]o[11  ]o[8 O]*
-[14  ]*[21 O]*
-[19  ]""[9 o]""
+[8  ]@|\[2 @]
+[7  ]-[2  ][4 @]
+[6  ]/7[3  ][4 @]
+[5  ]/[4  ][6 @]
+[5  ]\-' [8 @]`-[15 _]
+[6  ]-[9 @][13  ]/[4  ]\
+ [7 _]/[4  ]/_[7  ][6 _]/[6  ]|[10 _]-
+/,[10 _]/[2  ]`-.[3 _]/,[13 _][10 -]_)
 ^Z
 ```
 
@@ -83,27 +70,14 @@ To encode multi line art:
 ```sh
 $ go run . --multi-line --encode
 Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
-                   __ooooooooo__
-              oOOOOOOOOOOOOOOOOOOOOOo
-          oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo
-       oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo
-     oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo
-   oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo
-  oOOOOOOOOOOO*  *OOOOOOOOOOOOOO*  *OOOOOOOOOOOOo
- oOOOOOOOOOOO      OOOOOOOOOOOO      OOOOOOOOOOOOo
- oOOOOOOOOOOOOo  oOOOOOOOOOOOOOOo  oOOOOOOOOOOOOOo
-oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOo
-oOOOO     OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO     OOOOo
-oOOOOOO OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO OOOOOOo
- *OOOOO  OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO  OOOOO*
- *OOOOOO  *OOOOOOOOOOOOOOOOOOOOOOOOOOOOO*  OOOOOO*
-  *OOOOOO  *OOOOOOOOOOOOOOOOOOOOOOOOOOO*  OOOOOO*
-     *OOOOOOo  *OOOOOOOOOOOOOOOOOOOOOOO*  oOOOOOO*
-     *OOOOOOOo  *OOOOOOOOOOOOOOOOO*  oOOOOOOO*
-       *OOOOOOOOo  *OOOOOOOOOOO*  oOOOOOOOO*
-          *OOOOOOOOo           oOOOOOOOO*
-              *OOOOOOOOOOOOOOOOOOOOO*
-                   ""ooooooooo""
+        @|\@@
+       -  @@@@
+      /7   @@@@
+     /    @@@@@@
+     \-' @@@@@@@@`-_______________
+      -@@@@@@@@@             /    \
+ _______/    /_       ______/      |__________-
+/,__________/  `-.___/,_____________----------_)
 ^Z
 ```
 
