@@ -32,7 +32,7 @@ $ go run . "ABC[10 D]\nEFG"
 
 To decode a multi line encoded text to text-based art:
 
-```sh
+```
 $ go run . --multi-line
 
 Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:
@@ -72,7 +72,7 @@ $ go run . "#####-_-_-\n_-_-_-#####" --encode
 
 To encode multi line art to a compressed format:
 
-```sh
+```
 $ go run . --multi-line --encode
 
 Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:
