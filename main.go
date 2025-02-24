@@ -11,13 +11,13 @@ import (
 func main() {
 	if len(os.Args) < 2 || os.Args[1] == "-h" {
 		fmt.Printf("\n%sDecode Usage:%s\n\n", ioutils.Underline, ioutils.Reset)
-		fmt.Printf("go run . %s\"encoded string\"%s\n", ioutils.SoftYellow, ioutils.Reset)
-		fmt.Printf("go run . %s--multi-line%s\n", ioutils.Cyan, ioutils.Reset)
-		fmt.Printf("go run . %s\"<file path>\"%s\n", ioutils.Green, ioutils.Reset)
+		fmt.Printf("go run . %s\"encoded string\"%s\t(For single line input)\n", ioutils.SoftYellow, ioutils.Reset)
+		fmt.Printf("go run . %s--multi-line%s\t\t(For multi line input)\n", ioutils.Cyan, ioutils.Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s\t\t(For file input)\n", ioutils.Green, ioutils.Reset)
 		fmt.Printf("\n%sEncode Usage:%s\n\n", ioutils.Underline, ioutils.Reset)
-		fmt.Printf("go run . %s\"decoded string\"%s %s--encode\n%s", ioutils.SoftYellow, ioutils.Reset, ioutils.Gray, ioutils.Reset)
-		fmt.Printf("go run . %s--multi-line%s %s--encode\n%s", ioutils.Cyan, ioutils.Reset, ioutils.Gray, ioutils.Reset)
-		fmt.Printf("go run . %s\"<file path>\"%s %s--encode\n\n%s", ioutils.Green, ioutils.Reset, ioutils.Gray, ioutils.Reset)
+		fmt.Printf("go run . %s\"decoded string\"%s %s--encode%s\t(For single line input)\n", ioutils.SoftYellow, ioutils.Reset, ioutils.Gray, ioutils.Reset)
+		fmt.Printf("go run . %s--multi-line%s %s--encode%s\t\t(For multi line input)\n", ioutils.Cyan, ioutils.Reset, ioutils.Gray, ioutils.Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s %s--encode%s\t\t(For file input)\n\n", ioutils.Green, ioutils.Reset, ioutils.Gray, ioutils.Reset)
 		return
 	}
 
@@ -60,11 +60,11 @@ func main() {
 
 	// Check for decoding or encoding mode
 	for _, inp := range input {
-		if isEncoded {			// isEncoded(inp)
+		if isEncoded {			
 			decoded, err := cmd.Decode(inp)
 			if err != nil {
 				// fmt.Println(err)
-				fmt.Println("\nError")
+				fmt.Print("\nError\n\n")
 				return
 			} 
 			fmt.Println(decoded)
