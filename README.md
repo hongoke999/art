@@ -49,7 +49,7 @@ Enter encoded text to be converted to text art.
 ^Z
 ```
 
-To decode an encoded text file:
+To decode encoded art from a text file:
 
 ```sh
 $ go run . "inputs/lions.encoded.txt"
@@ -57,7 +57,7 @@ $ go run . "inputs/lions.encoded.txt"
 
 ### **Encoding Art**
 
-To encode string of characters:
+To encode a string of characters:
 
 ```sh
 $ go run . "#####-_-_-_-_-_-#####" --encode
@@ -89,7 +89,7 @@ Enter text art to be encoded.
 ^Z
 ```
 
-To encode art in a text file:
+To encode art from a text file:
 
 ```sh
 $ go run . "inputs/cats.art.txt" --encode
