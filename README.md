@@ -9,8 +9,8 @@ _A command-line tool for encoding and decoding art data into text-based represen
 ## **🚀 Features**
 
 ✔️ Decoder: Expands shorthand character sequences into full text-based representations.
-✔️ Encoder: Converts text-based images into a compressed format for easy reuse.
-✔️ Multi-line Support: Allows encoding and decoding of multi-line ASCII art.
+✔️ Encoder: Converts text-based images into a compressed format for easy reuse.  
+✔️ Multi-line Support: Allows encoding and decoding of multi-line ASCII art.  
 ✔️ Error Handling: Detects and reports malformed input structures.
 ✔️ CLI-Friendly: Works seamlessly as a command-line utility with simple arguments.
 
