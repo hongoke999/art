@@ -98,7 +98,7 @@ To encode art from a text file to a compressed format:
 $ go run . "inputs/cats.art.txt" --encode
 ```
 
-### **Help**
+## **❓ Help**
 
 ```sh
 go run .
