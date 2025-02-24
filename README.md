@@ -33,6 +33,29 @@ To decode an encoded multi line art:
 
 ```sh
 $ go run . --multi-line
+Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
+[19  ]__[9 o]__
+[14  ]o[21 O]o
+[10  ]o[29 O]o
+[7  ]o[35 O]o
+[5  ]o[39 O]o
+[3  ]o[43 O]o
+  o[11 O]*  *[14 O]*  *[12 O]o
+ o[11 O][6  ][12 O][6  ][12 O]o
+ o[12 O]o  o[14 O]o  o[13 O]o
+o[49 O]o
+o[4 O][5  ][31 O][5  ][4 O]o
+o[6 O] [35 O] [6 O]o
+ *[5 O]  [33 O]  [5 O]*
+ *[6 O]  *[29 O]*  [6 O]*
+  *[6 O]  *[27 O]*  [6 O]*
+[5  ]*[6 O]o  *[23 O]*  o[6 O]*
+[5  ]*[7 O]o  *[17 O]*  o[7 O]*
+[7  ]*[8 O]o  *[11 O]*  o[8 O]*
+[10  ]*[8 O]o[11  ]o[8 O]*
+[14  ]*[21 O]*
+[19  ]""[9 o]""
+^Z
 ```
 
 To decode an encoded text file:
@@ -98,17 +121,3 @@ go test art-decoder/tests
 - [ ] Improve support for complex art encoding
 - [ ] Implement additional encoding formats
 - [ ] Add color and metadata support
-
-## **👥 Contributors**
-
-👤 **Your Name** – [GitHub Profile](https://github.com/your-username)
-
-## **📜 License**
-
-This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
-
-## **💬 Feedback & Contributions**
-
-Have a feature request or found a bug? Open an issue [here](https://github.com/your-username/art-decoder/issues).
-
-Pull requests are welcome! Please check the [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
