@@ -130,7 +130,9 @@ go run . -h
 ```
 art-decoder/
 │── cmd/               # Core logic (encoding, decoding)
-│── inputs/            # Input data to be encoded or decoded
+│── inputs/            # Contains data to be encoded or decoded
+    │── decoded/       # Files to be decoded
+    │── encoded/       # Files to be encoded
 │── ioutils/           # Helper functions
 │── tests/             # Unit tests
 │── main.go            # Entry point
