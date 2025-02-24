@@ -11,9 +11,9 @@ import (
 func main() {
 	if len(os.Args) < 2 || os.Args[1] == "-h" {
 		fmt.Printf("\n%sDecode Usage:%s\n\n", ioutils.Underline, ioutils.Reset)
-		fmt.Printf("go run . %s\"encoded string\"%s\t(For single line input)\n", ioutils.SoftYellow, ioutils.Reset)
-		fmt.Printf("go run . %s--multi-line%s\t\t(For multi line input)\n", ioutils.Cyan, ioutils.Reset)
-		fmt.Printf("go run . %s\"<file path>\"%s\t\t(For file input)\n", ioutils.Green, ioutils.Reset)
+		fmt.Printf("go run . %s\"encoded string\"%s\t\t(For single line input)\n", ioutils.SoftYellow, ioutils.Reset)
+		fmt.Printf("go run . %s--multi-line%s\t\t\t(For multi line input)\n", ioutils.Cyan, ioutils.Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s\t\t\t(For file input)\n", ioutils.Green, ioutils.Reset)
 		fmt.Printf("\n%sEncode Usage:%s\n\n", ioutils.Underline, ioutils.Reset)
 		fmt.Printf("go run . %s\"decoded string\"%s %s--encode%s\t(For single line input)\n", ioutils.SoftYellow, ioutils.Reset, ioutils.Gray, ioutils.Reset)
 		fmt.Printf("go run . %s--multi-line%s %s--encode%s\t\t(For multi line input)\n", ioutils.Cyan, ioutils.Reset, ioutils.Gray, ioutils.Reset)
