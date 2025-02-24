@@ -8,25 +8,16 @@ import (
 	"os"
 )
 
-const (
-	Reset  = "\033[0m"
-	Green  = "\033[32m"
-	Cyan 	 = "\033[36m"
-	SoftYellow = "\033[38;5;143m"
-	Gray 	 = "\033[90m"
-	Underline = "\033[4m"
-)
-
 func main() {
 	if len(os.Args) < 2 || os.Args[1] == "-h" {
-		fmt.Printf("\n%sDecode Usage:%s\n\n", Underline, Reset)
-		fmt.Printf("go run . %s\"encoded string\"%s\n", SoftYellow, Reset)
-		fmt.Printf("go run . %s--multi-line%s\n", Cyan, Reset)
-		fmt.Printf("go run . %s\"<file path>\"%s\n", Green, Reset)
-		fmt.Printf("\n%sEncode Usage:%s\n\n", Underline, Reset)
-		fmt.Printf("go run . %s\"decoded string\"%s %s--encode\n%s", SoftYellow, Reset, Gray, Reset)
-		fmt.Printf("go run . %s--multi-line%s %s--encode\n%s", Cyan, Reset, Gray, Reset)
-		fmt.Printf("go run . %s\"<file path>\"%s %s--encode\n\n%s", Green, Reset, Gray, Reset)
+		fmt.Printf("\n%sDecode Usage:%s\n\n", ioutils.Underline, ioutils.Reset)
+		fmt.Printf("go run . %s\"encoded string\"%s\n", ioutils.SoftYellow, ioutils.Reset)
+		fmt.Printf("go run . %s--multi-line%s\n", ioutils.Cyan, ioutils.Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s\n", ioutils.Green, ioutils.Reset)
+		fmt.Printf("\n%sEncode Usage:%s\n\n", ioutils.Underline, ioutils.Reset)
+		fmt.Printf("go run . %s\"decoded string\"%s %s--encode\n%s", ioutils.SoftYellow, ioutils.Reset, ioutils.Gray, ioutils.Reset)
+		fmt.Printf("go run . %s--multi-line%s %s--encode\n%s", ioutils.Cyan, ioutils.Reset, ioutils.Gray, ioutils.Reset)
+		fmt.Printf("go run . %s\"<file path>\"%s %s--encode\n\n%s", ioutils.Green, ioutils.Reset, ioutils.Gray, ioutils.Reset)
 		return
 	}
 

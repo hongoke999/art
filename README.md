@@ -33,7 +33,11 @@ To decode an encoded multi line art:
 
 ```sh
 $ go run . --multi-line
-Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
+
+Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:
+
+Enter encoded text to be converted to text art.
+
 [8  ]@|\[2 @]
 [7  ]-[2  ][4 @]
 [6  ]/7[3  ][4 @]
@@ -69,7 +73,11 @@ To encode multi line art:
 
 ```sh
 $ go run . --multi-line --encode
-Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):
+
+Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:
+
+Enter text art to be encoded.
+
         @|\@@
        -  @@@@
       /7   @@@@

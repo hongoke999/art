@@ -7,6 +7,16 @@ import (
 	"strings"
 )
 
+const (
+	Reset  = "\033[0m"
+	Green  = "\033[32m"
+	Cyan 	 = "\033[36m"
+	SoftYellow = "\033[38;5;143m"
+	Yellow = "\033[33m"
+	Gray 	 = "\033[90m"
+	Underline = "\033[4m"
+)
+
 func isMultiLine(args []string) (bool, []string) {
 	isMultiLine := false
 	inputArgs := args[1:]
@@ -27,7 +37,11 @@ func GetMultiLineInput(args []string) []string {
 	// Read input
 	if isMultiLine {
 		// Read from standard input (multi-line mode)
-		fmt.Println("Enter multi-line encoded or decoded text (Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish):")
+		if (len(args) > 1 && args[1] == "--encode") || (len(args) > 2 && args[2] == "--encode") {
+			fmt.Printf("\n%sCtrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:%s\n\nEnter text art to be encoded.\n\n", Yellow, Reset)
+		} else {
+			fmt.Printf("\n%sCtrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:%s\n\nEnter encoded text to be converted to text art.\n\n", Yellow, Reset)
+		}
 		scanner := bufio.NewScanner(os.Stdin)
 		var lines []string
 		for scanner.Scan() {
