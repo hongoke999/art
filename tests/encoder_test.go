@@ -37,8 +37,14 @@ func TestEncode(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		output := cmd.Encode(test.input)
+		output, err := cmd.Encode(test.input)
 		if output != test.expected {
+			t.Errorf("For input %q, expected %q but got %q", test.input, test.expected, output)
+		}
+		
+		if err != nil {
+			t.Errorf("For input %q, expected %q but got error %v", test.input, test.expected, err)
+		} else if output != test.expected {
 			t.Errorf("For input %q, expected %q but got %q", test.input, test.expected, output)
 		}
 	}
