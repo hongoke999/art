@@ -2,11 +2,19 @@ package cmd
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 )
 
+// Regular expression to detect encoded patterns like "[5 #]"
+var encodedPattern = regexp.MustCompile(`\[(\d+) (.*?)\]`)
+
 // Function to encode repeated patterns with a maximum pattern length of 2
 func Encode(input string) (string, error) {
+	// If input already follows the encoded format, return it as is
+	if encodedPattern.MatchString(input) {
+		return "", fmt.Errorf("input appears to be already encoded or partially encoded")
+	}
 
 	var result []string
 	n := len(input)
