@@ -12,8 +12,9 @@ var encodedPattern = regexp.MustCompile(`\[(\d+) (.*?)\]`)
 // Function to encode repeated patterns with a maximum pattern length of 2
 func Encode(input string) (string, error) {
 	// If input already follows the encoded format, return it as is
-	if encodedPattern.MatchString(input) {
-		return "", fmt.Errorf("input appears to be already encoded or partially encoded")
+	match := encodedPattern.FindAllString(input, -1)
+	if len(match) == 0 {
+		return "", fmt.Errorf("input appears to be already decoded or partially decoded")
 	}
 
 	var result []string
