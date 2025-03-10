@@ -13,8 +13,8 @@ var encodedPattern = regexp.MustCompile(`\[(\d+) (.*?)\]`)
 func Encode(input string) (string, error) {
 	// If input already follows the encoded format, return it as is
 	match := encodedPattern.FindAllString(input, -1)
-	if len(match) == 0 {
-		return "", fmt.Errorf("input appears to be already decoded or partially decoded")
+	if len(match) > 0 {
+		return "", fmt.Errorf("input appears to be already encoded or partially encoded")
 	}
 
 	var result []string

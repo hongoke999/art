@@ -15,7 +15,7 @@ func Decode(input string) (string, error) {
 	re := regexp.MustCompile(`\[(\d+) (.*?)\]`)  
 
 	match := re.FindAllString(input, -1)
-	if len(match) == 0 {
+	if len(match) == 0 && input != "" {
 		return "", fmt.Errorf("input appears to be already decoded or partially decoded")
 	}
 
