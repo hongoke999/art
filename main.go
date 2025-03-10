@@ -63,8 +63,8 @@ func main() {
 		if isEncoded {			
 			decoded, err := cmd.Decode(inp)
 			if err != nil {
-				// fmt.Println(err)
-				fmt.Print("\nError\n\n")
+				fmt.Println(err)
+				// fmt.Print("\nError\n\n")
 				return
 			} 
 			fmt.Println(decoded)
