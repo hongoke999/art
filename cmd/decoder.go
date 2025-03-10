@@ -16,7 +16,6 @@ func Decode(input string) (string, error) {
 
 	match := re.FindAllString(input, -1)
 	if len(match) == 0 {
-		fmt.Println(input)
 		return "", fmt.Errorf("input appears to be already decoded or partially decoded")
 	}
 
