@@ -7,22 +7,40 @@ import (
 	"time"
 )
 
-// PageData holds dynamic data for the template
-type PageData struct {
+// TemplateData holds dynamic data for the template
+type TemplateData struct {
 	Year int
+	Output string
 }
 
+var tmpl = template.Must(template.ParseFiles("index.html"))
+
 func handler(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.ParseFiles("index.html"))
-	data := PageData{
+
+	// Parse form data
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form data", http.StatusBadRequest)
+		return
+	}
+
+	// Get input from form
+	input := r.FormValue("content")
+	if input == "!" {
+		http.Error(w, "Input text is required", http.StatusBadRequest)
+		return
+	}
+
+	data := TemplateData{
 		Year: time.Now().Year(),
+		Output: input,
 	}
 
 	tmpl.Execute(w, data)
 }
 
 func main() {
-	// Serve static files from the "static" folder
+	// Serve web files from the "web" folder
 	fs := http.FileServer(http.Dir("web"))
 	http.Handle("/web/", http.StripPrefix("/web/", fs))
 
