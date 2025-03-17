@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII Art Decoder</title>
+    <link rel="stylesheet" href="web/css/style.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <div class="container">
+      <!-- Title -->
+      <div class="header">
+        <h1 class="title">ASCII ART DECODER</h1>
+        <p class="subtitle">Convert Between ASCII Art and Encoded Text</p>
+      </div>
+
+      <!-- Input Box -->
+      <form method="post">
+        <div class="editor-container">
+          <div contenteditable="true" class="editor" spellcheck="false"></div>
+          <!-- Button Controls -->
+          <div class="buttons">
+            <select id="action" name="action" class="select">
+              <option selected value="decode">Decode</option>
+              <option value="encode">Encode</option>
+            </select>
+            <button class="generate">Generate</button>
+            <button class="reset">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Output Box -->
+      <div class="output-box"></div>
+      <div class="footer">
+        <p class="footer-text">© 2025 ASCII Art Decoder. All rights reserved</p>
+      </div>
+    </div>
+  </body>
+</html>
