@@ -14,7 +14,7 @@ type TemplateData struct {
 	Output string
 }
 
-var tmpl = template.Must(template.ParseFiles("index.html"))
+var tmpl = template.Must(template.ParseFiles("web/templates/index.html"))
 
 func handler(w http.ResponseWriter, r *http.Request) {
 
