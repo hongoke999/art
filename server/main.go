@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"html/template"
 	"log"
 	"net/http"
@@ -26,7 +27,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
 	// Get input from form
 	input := r.FormValue("content")
-	if input == "!" {
+	if input == " " {
 		http.Error(w, "Input text is required", http.StatusBadRequest)
 		return
 	}
@@ -39,12 +40,39 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, data)
 }
 
+// Handler for the home page
+func homeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" { // Ensure only "/" is allowed
+		notFoundHandler(w)
+		return
+	}
+
+	// template for the main page
+	data := TemplateData{
+		Year: time.Now().Year(),
+	}
+
+	// Execute the template
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	err := tmpl.Execute(w, data)
+	if err != nil {
+		http.Error(w, "Error rendering template", http.StatusInternalServerError)
+	}
+}
+
+// Custom 404 handler
+func notFoundHandler(w http.ResponseWriter) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusNotFound)
+	json.NewEncoder(w).Encode(map[string]string{"error": "404 - Page Not Found"})
+}
+
 func main() {
 	// Serve web files from the "web" folder
 	fs := http.FileServer(http.Dir("web"))
 	http.Handle("/web/", http.StripPrefix("/web/", fs))
 
-	http.HandleFunc("/", handler)
+	http.HandleFunc("/", homeHandler)
 
 	log.Println("Server running on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
