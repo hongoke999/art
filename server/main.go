@@ -1,7 +1,7 @@
 package main
 
 import (
-	"encoding/json"
+	"fmt"
 	"html/template"
 	"log"
 	"net/http"
@@ -62,9 +62,9 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 
 // Custom 404 handler
 func notFoundHandler(w http.ResponseWriter) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusNotFound)
-	json.NewEncoder(w).Encode(map[string]string{"error": "404 - Page Not Found"})
+    w.Header().Set("Content-Type", "text/plain")
+    w.WriteHeader(http.StatusNotFound)
+    fmt.Fprint(w, "404 - Page Not Found")
 }
 
 func main() {
