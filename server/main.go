@@ -129,9 +129,57 @@ func decodeArt(encoded string) (string, error) {
 }
 
 func encodeHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "text/plain")
-	w.WriteHeader(http.StatusOK) // HTTP 200 OK status
-	w.Write([]byte("Encoded Content: " + r.FormValue("content")))
+if r.Method != http.MethodPost {
+		http.Error(w, `{"error": "Invalid request method"}`, http.StatusMethodNotAllowed)
+		return
+	}
+
+	// Parse form data
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form data", http.StatusBadRequest)
+		return
+	}
+
+	// Get input from form
+	decodedText := r.FormValue("content")
+	if decodedText == "" {
+		http.Error(w, "Input text is required", http.StatusBadRequest)
+		return
+	}
+
+	encodedOutput, err := encodeArt(decodedText)
+	if err != nil {
+		log.Println("Encoding error:", err)
+		http.Error(w, fmt.Sprintf(`{"error": "%s"}`, err.Error()), http.StatusInternalServerError)
+		return
+	}
+
+	// Render the template with updated output
+	data := TemplateData{
+		Content: decodedText,
+		Result: encodedOutput,
+		StatusMessage: "Encoding successful!",
+		Year:         time.Now().Year(),
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	err = tmpl.Execute(w, data)
+	if err != nil {
+		http.Error(w, "Error rendering template", http.StatusInternalServerError)
+	}
+
+	// w.Header().Set("Content-Type", "text/plain")
+	// w.WriteHeader(http.StatusOK) // HTTP 200 OK status
+	// w.Write([]byte("Encoded Content: " + r.FormValue("content")))
+}
+
+func encodeArt(input string) (string, error) {
+	encoded, err := cmd.Encode(input)
+	if err != nil {
+		return "", fmt.Errorf("encoding failed: %w", err)
+	}
+	return encoded, nil
 }
 
 func main() {
