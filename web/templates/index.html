@@ -16,17 +16,17 @@
       </div>
 
       <!-- Input Box -->
-      <form method="post">
+      <form method="post" action="{{.DefaultAction}}">
         <div class="editor-container">
           <textarea name="content" class="editor"></textarea>
           <!-- Button Controls -->
           <div class="buttons">
-            <select id="action" name="action" class="select">
-              <option selected value="decode">Decode</option>
-              <option value="encode">Encode</option>
-            </select>
-            <button class="generate">Generate</button>
-            <button class="reset">Reset</button>
+              <select name="action" class="select" onchange="this.form.action=this.value">
+                  <option value="/decoder" {{if eq .DefaultAction "/decoder"}}selected{{end}}>Decode</option>
+                  <option value="/encoder" {{if eq .DefaultAction "/encoder"}}selected{{end}}>Encode</option>
+              </select>
+              <button type="submit" class="generate">Generate</button>
+              <button type="reset" class="reset">Reset</button>
           </div>
         </div>
       </form>

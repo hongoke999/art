@@ -12,6 +12,7 @@ import (
 type TemplateData struct {
 	Year int
 	Output string
+	DefaultAction string
 }
 
 var tmpl = template.Must(template.ParseFiles("web/templates/index.html"))
@@ -35,6 +36,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	data := TemplateData{
 		Year: time.Now().Year(),
 		Output: input,
+		DefaultAction: "/decoder",
 	}
 
 	tmpl.Execute(w, data)
@@ -50,6 +52,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	// template for the main page
 	data := TemplateData{
 		Year: time.Now().Year(),
+		DefaultAction: "/decoder",
 	}
 
 	// Execute the template
@@ -67,12 +70,26 @@ func notFoundHandler(w http.ResponseWriter) {
     fmt.Fprint(w, "404 - Page Not Found")
 }
 
+func decodeHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain")
+	w.WriteHeader(http.StatusOK) // HTTP 200 OK status
+	w.Write([]byte("Decoded Content: " + r.FormValue("content")))
+}
+
+func encodeHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain")
+	w.WriteHeader(http.StatusOK) // HTTP 200 OK status
+	w.Write([]byte("Encoded Content: " + r.FormValue("content")))
+}
+
 func main() {
 	// Serve web files from the "web" folder
 	fs := http.FileServer(http.Dir("web"))
 	http.Handle("/web/", http.StripPrefix("/web/", fs))
 
 	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/decoder", decodeHandler)
+	http.HandleFunc("/encoder", encodeHandler)
 
 	log.Println("Server running on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
