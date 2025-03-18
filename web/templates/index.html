@@ -32,7 +32,8 @@
       </form>
 
       <!-- Output Box -->
-      <div class="output-box">{{ .Result }}</div>
+      <div class="output-box">{{ if .Result }}{{ .Result }}{{ else if .StatusMessage }}<span class="error">{{ .StatusMessage }}</span>{{ end }}
+      </div>
       <div class="footer">
         <p class="footer-text">
           © {{ .Year }} ASCII Art Decoder. All rights reserved

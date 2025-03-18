@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 )
 
@@ -20,33 +21,9 @@ type TemplateData struct {
 
 var tmpl = template.Must(template.ParseFiles("web/templates/index.html"))
 
-// func handler(w http.ResponseWriter, r *http.Request) {
-
-// 	// Parse form data
-// 	err := r.ParseForm()
-// 	if err != nil {
-// 		http.Error(w, "Failed to parse form data", http.StatusBadRequest)
-// 		return
-// 	}
-
-// 	// Get input from form
-// 	input := r.FormValue("content")
-// 	if input == " " {
-// 		http.Error(w, "Input text is required", http.StatusBadRequest)
-// 		return
-// 	}
-
-// 	data := TemplateData{
-// 		Year: time.Now().Year(),
-// 		Output: input,
-// 		DefaultAction: "/decoder",
-// 	}
-
-// 	tmpl.Execute(w, data)
-// }
 
 // Handler for the home page
-func homeHandler(w http.ResponseWriter, r *http.Request) {
+func indexHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" { // Ensure only "/" is allowed
 		notFoundHandler(w)
 		return
@@ -64,6 +41,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
+	log.Printf(" - HTTP%d OK!", http.StatusOK)
 }
 
 // Custom 404 handler
@@ -78,7 +56,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 		return
 	}
-
+	
 	// Parse form data
 	err := r.ParseForm()
 	if err != nil {
@@ -96,17 +74,16 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	// Process the input
 	decodedText, err := decodeArt(encodedText)
 	if err != nil {
-		log.Println("Decoding error:", err)
-		http.Error(w, fmt.Sprintf("Decoding error: %s", err.Error()), http.StatusInternalServerError)
+		log.Printf(" - HTTP%d Bad Request!", http.StatusBadRequest)
+		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
 
 	// Render the updated template with the output
 	data := TemplateData{
 		Content: encodedText,
-		Result:   decodedText,
-		StatusMessage: "Decoding successful!",
-		Year:         time.Now().Year(),
+		Result: decodedText,
+		Year: time.Now().Year(),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -114,10 +91,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-
-	// w.Header().Set("Content-Type", "text/plain")
-	// w.WriteHeader(http.StatusOK) // HTTP 200 OK status
-	// w.Write([]byte("Decoded Content: " + r.FormValue("content")))
+	log.Printf(" - HTTP%d Accepted!", http.StatusAccepted)
 }
 
 func decodeArt(encoded string) (string, error) {
@@ -150,8 +124,8 @@ if r.Method != http.MethodPost {
 
 	encodedOutput, err := encodeArt(decodedText)
 	if err != nil {
-		log.Println("Encoding error:", err)
-		http.Error(w, fmt.Sprintf(`{"error": "%s"}`, err.Error()), http.StatusInternalServerError)
+		log.Printf(" - HTTP%d Bad Request!", http.StatusBadRequest)
+		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
 
@@ -159,8 +133,7 @@ if r.Method != http.MethodPost {
 	data := TemplateData{
 		Content: decodedText,
 		Result: encodedOutput,
-		StatusMessage: "Encoding successful!",
-		Year:         time.Now().Year(),
+		Year: time.Now().Year(),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -168,10 +141,7 @@ if r.Method != http.MethodPost {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-
-	// w.Header().Set("Content-Type", "text/plain")
-	// w.WriteHeader(http.StatusOK) // HTTP 200 OK status
-	// w.Write([]byte("Encoded Content: " + r.FormValue("content")))
+	log.Printf(" - HTTP%d Accepted!", http.StatusAccepted)
 }
 
 func encodeArt(input string) (string, error) {
@@ -187,7 +157,7 @@ func main() {
 	fs := http.FileServer(http.Dir("web"))
 	http.Handle("/web/", http.StripPrefix("/web/", fs))
 
-	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/", indexHandler)
 	http.HandleFunc("/decoder", decodeHandler)
 	http.HandleFunc("/encoder", encodeHandler)
 
