@@ -41,7 +41,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf(" - HTTP%d OK!", http.StatusOK)
+	log.Printf("- HTTP%d OK!", http.StatusOK)
 }
 
 // Custom 404 handler
@@ -74,7 +74,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	// Process the input
 	decodedText, err := decodeArt(encodedText)
 	if err != nil {
-		log.Printf(" - HTTP%d Bad Request!", http.StatusBadRequest)
+		log.Printf("- HTTP%d Bad Request!", http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
@@ -91,7 +91,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf(" - HTTP%d Accepted!", http.StatusAccepted)
+	log.Printf("- HTTP%d Accepted!", http.StatusAccepted)
 }
 
 func decodeArt(encoded string) (string, error) {
@@ -124,7 +124,7 @@ if r.Method != http.MethodPost {
 
 	encodedOutput, err := encodeArt(decodedText)
 	if err != nil {
-		log.Printf(" - HTTP%d Bad Request!", http.StatusBadRequest)
+		log.Printf("- HTTP%d Bad Request!", http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
@@ -141,7 +141,7 @@ if r.Method != http.MethodPost {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf(" - HTTP%d Accepted!", http.StatusAccepted)
+	log.Printf("- HTTP%d Accepted!", http.StatusAccepted)
 }
 
 func encodeArt(input string) (string, error) {
