@@ -144,3 +144,8 @@ select,
   margin: 2px;
   padding-top: 2px;
 }
+
+.statuscode {
+  margin-top: 40px;
+  text-align: center;
+}

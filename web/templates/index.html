@@ -18,7 +18,7 @@
       <!-- Input Box -->
       <form method="post" action="{{.DefaultAction}}">
         <div class="editor-container">
-          <textarea name="content" class="editor">{{ .Content }}</textarea>
+          <textarea name="content" class="editor">{{.Content}}</textarea>
           <!-- Button Controls -->
           <div class="buttons">
               <select name="action" class="select" onchange="this.form.action=this.value">
@@ -26,17 +26,17 @@
                   <option value="/encoder" {{if eq .DefaultAction "/encoder"}}selected{{end}}>Encode</option>
               </select>
               <button type="submit" class="generate">Generate</button>
-              <button type="submit" formaction="/" class="reset">Reset</button>
+              <button type="submit" formmethod="get" formaction="/" class="reset">Reset</button>
           </div>
         </div>
       </form>
 
       <!-- Output Box -->
-      <div class="output-box">{{ if .Result }}{{ .Result }}{{ else if .StatusMessage }}<span class="error">{{ .StatusMessage }}</span>{{ end }}
+      <div class="output-box">{{if .Result}}<div>{{.Result}}</div><div class="statuscode">{{.StatusCode}}</div>{{else if .StatusMessage}}<span class="error">{{.StatusMessage}}</span>{{end}}
       </div>
       <div class="footer">
         <p class="footer-text">
-          © {{ .Year }} ASCII Art Decoder. All rights reserved
+          © {{.Year}} ASCII Art Decoder. All rights reserved
         </p>
       </div>
     </div>

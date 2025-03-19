@@ -17,6 +17,7 @@ type TemplateData struct {
 	Result string
 	DefaultAction string
 	StatusMessage string
+	StatusCode string
 }
 
 var tmpl = template.Must(template.ParseFiles("web/templates/index.html"))
@@ -41,7 +42,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf("- HTTP%d OK!", http.StatusOK)
+	log.Printf("%s %s - [HTTP%d OK]", r.Method, r.URL.Path, http.StatusOK)
 }
 
 // Custom 404 handler
@@ -74,7 +75,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	// Process the input
 	decodedText, err := decodeArt(encodedText)
 	if err != nil {
-		log.Printf("- HTTP%d Bad Request!", http.StatusBadRequest)
+		log.Printf("%s %s - [HTTP%d Bad Request]", r.Method, r.URL.Path, http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
@@ -84,6 +85,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 		Content: encodedText,
 		Result: decodedText,
 		Year: time.Now().Year(),
+		StatusCode: "HTTP " + strconv.Itoa(http.StatusAccepted),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -91,7 +93,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf("- HTTP%d Accepted!", http.StatusAccepted)
+	log.Printf("%s %s - [HTTP%d Accepted]", r.Method, r.URL.Path, http.StatusAccepted)
 }
 
 func decodeArt(encoded string) (string, error) {
@@ -124,7 +126,7 @@ if r.Method != http.MethodPost {
 
 	encodedOutput, err := encodeArt(decodedText)
 	if err != nil {
-		log.Printf("- HTTP%d Bad Request!", http.StatusBadRequest)
+		log.Printf("%s %s - [HTTP%d Bad Request]", r.Method, r.URL.Path, http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
@@ -134,6 +136,7 @@ if r.Method != http.MethodPost {
 		Content: decodedText,
 		Result: encodedOutput,
 		Year: time.Now().Year(),
+		StatusCode:  "HTTP " + strconv.Itoa(http.StatusAccepted),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -141,7 +144,7 @@ if r.Method != http.MethodPost {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf("- HTTP%d Accepted!", http.StatusAccepted)
+	log.Printf("%s %s - [HTTP%d Accepted]", r.Method, r.URL.Path ,http.StatusAccepted)
 }
 
 func encodeArt(input string) (string, error) {
