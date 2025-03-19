@@ -59,7 +59,9 @@ func loggingMiddleware(next http.Handler) http.Handler {
 		next.ServeHTTP(rw, r)
 
 		// Log request details and response status
-		log.Printf("[%s] %s -> HTTP%d %s", r.Method, r.URL.Path, rw.statusCode, statusCodeInfo(rw.statusCode))
+		if r.URL.Path != "/favicon.ico" && r.URL.Path != "/web/css/style.css" && r.URL.Path != "/web/images/art-background.jpg" {
+			log.Printf("[%s] %s -> HTTP%d %s", r.Method, r.URL.Path, rw.statusCode, statusCodeInfo(rw.statusCode))
+		}
 	})
 }
 

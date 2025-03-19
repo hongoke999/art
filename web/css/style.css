@@ -89,12 +89,14 @@ textarea {
   margin-top: 10px;
 }
 
-button:active {
+button:active,
+.reset:active {
   transform: scale(0.95); /* Button shrinks when clicked */
 }
 
 button,
-select {
+select,
+.reset {
   font-family: 'Source Code Pro';
   padding: 10px 16px;
   border: 1px solid #e0e0e0;
@@ -104,8 +106,13 @@ select {
   background-color: white;
 }
 
-button:hover {
+button:hover,
+.reset:hover {
   background-color: #dbdfd3;
+}
+
+.reset {
+  padding: 10px 0px;
 }
 
 select {
@@ -160,7 +167,7 @@ select,
   font-size: 40px;
 }
 
-.go-back a {
+a {
   font-size: 15px;
   color: #474747;
   text-decoration: none;
