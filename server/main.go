@@ -7,6 +7,8 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+
+	// "strconv"
 	"time"
 )
 
@@ -22,6 +24,46 @@ type TemplateData struct {
 
 var tmpl = template.Must(template.ParseFiles("web/templates/index.html"))
 
+// ********************************** middleware ***************************************
+
+// Custom ResponseWriter to capture the HTTP status code
+type responseWriter struct {
+	http.ResponseWriter
+	statusCode int
+}
+
+
+func statusCodeInfo(code int) string{
+	statusCodeMap := map[int]string{
+		200: "OK",
+		201: "Created",
+		202: "Accepted",
+		400: "Bad Request",
+		404: "Not Found",
+		405: "Method Not Allowed",
+	}
+	return statusCodeMap[code]
+}
+
+// Override WriteHeader to capture the status code
+func (rw *responseWriter) WriteHeader(code int) {
+	rw.statusCode = code // Always set status code
+	rw.ResponseWriter.WriteHeader(code)
+}
+
+// Middleware to log HTTP method, URL, and response status
+func loggingMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		rw := &responseWriter{ResponseWriter: w, statusCode: http.StatusOK}
+
+		next.ServeHTTP(rw, r)
+
+		// Log request details and response status
+		log.Printf("[%s] %s -> HTTP%d %s", r.Method, r.URL.Path, rw.statusCode, statusCodeInfo(rw.statusCode))
+	})
+}
+
+// ********************************** handlers ***************************************
 
 // Handler for the home page
 func indexHandler(w http.ResponseWriter, r *http.Request) {
@@ -42,7 +84,6 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf("%s %s - [HTTP%d OK]", r.Method, r.URL.Path, http.StatusOK)
 }
 
 // Custom 404 handler
@@ -57,67 +98,63 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
 		return
 	}
-	
-	// Parse form data
+
 	err := r.ParseForm()
 	if err != nil {
 		http.Error(w, "Failed to parse form data", http.StatusBadRequest)
 		return
 	}
 
-	// Get input from form
 	encodedText := r.FormValue("content")
 	if encodedText == "" {
 		http.Error(w, "Input text is required", http.StatusBadRequest)
 		return
 	}
 
-	// Process the input
 	decodedText, err := decodeArt(encodedText)
 	if err != nil {
-		log.Printf("%s %s - [HTTP%d Bad Request]", r.Method, r.URL.Path, http.StatusBadRequest)
+		// http.Error(w, "Decoding failed: "+err.Error(), http.StatusBadRequest)
+		w.WriteHeader(http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
 
-	// Render the updated template with the output
+	// Render template with the decoded result
 	data := TemplateData{
 		Content: encodedText,
-		Result: decodedText,
-		Year: time.Now().Year(),
-		StatusCode: "HTTP " + strconv.Itoa(http.StatusAccepted),
+		Result:  decodedText,
+		Year:    time.Now().Year(),
+		StatusCode: fmt.Sprintf("HTTP %d", http.StatusAccepted),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusAccepted) // Must be before writing response body
 	err = tmpl.Execute(w, data)
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf("%s %s - [HTTP%d Accepted]", r.Method, r.URL.Path, http.StatusAccepted)
 }
 
 func decodeArt(encoded string) (string, error) {
 	decoded, err := cmd.Decode(encoded)
 	if err != nil {
-		return "", fmt.Errorf("decoding failed: %w", err)
+		return "", fmt.Errorf("%w", err)
 	}
 	return decoded, nil
 }
 
 func encodeHandler(w http.ResponseWriter, r *http.Request) {
-if r.Method != http.MethodPost {
+	if r.Method != http.MethodPost {
 		http.Error(w, `{"error": "Invalid request method"}`, http.StatusMethodNotAllowed)
 		return
 	}
 
-	// Parse form data
 	err := r.ParseForm()
 	if err != nil {
 		http.Error(w, "Failed to parse form data", http.StatusBadRequest)
 		return
 	}
 
-	// Get input from form
 	decodedText := r.FormValue("content")
 	if decodedText == "" {
 		http.Error(w, "Input text is required", http.StatusBadRequest)
@@ -126,44 +163,63 @@ if r.Method != http.MethodPost {
 
 	encodedOutput, err := encodeArt(decodedText)
 	if err != nil {
-		log.Printf("%s %s - [HTTP%d Bad Request]", r.Method, r.URL.Path, http.StatusBadRequest)
+		// http.Error(w, "Encoding failed: "+err.Error(), http.StatusBadRequest)
+		w.WriteHeader(http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error()})
 		return
 	}
 
-	// Render the template with updated output
 	data := TemplateData{
 		Content: decodedText,
-		Result: encodedOutput,
-		Year: time.Now().Year(),
-		StatusCode:  "HTTP " + strconv.Itoa(http.StatusAccepted),
+		Result:  encodedOutput,
+		Year:    time.Now().Year(),
+		StatusCode: fmt.Sprintf("HTTP %d", http.StatusAccepted),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusAccepted) // Ensure it's set before writing response body
 	err = tmpl.Execute(w, data)
 	if err != nil {
 		http.Error(w, "Error rendering template", http.StatusInternalServerError)
 	}
-	log.Printf("%s %s - [HTTP%d Accepted]", r.Method, r.URL.Path ,http.StatusAccepted)
 }
+
 
 func encodeArt(input string) (string, error) {
 	encoded, err := cmd.Encode(input)
 	if err != nil {
-		return "", fmt.Errorf("encoding failed: %w", err)
+		return "", fmt.Errorf("%w", err)
 	}
 	return encoded, nil
 }
 
+// ********************************** main ***************************************
+
 func main() {
+	mux := http.NewServeMux()
+
 	// Serve web files from the "web" folder
 	fs := http.FileServer(http.Dir("web"))
-	http.Handle("/web/", http.StripPrefix("/web/", fs))
+	mux.Handle("/web/", http.StripPrefix("/web/", fs))
+	mux.Handle("/favicon.ico", fs) // Serve favicon explicitly
 
-	http.HandleFunc("/", indexHandler)
-	http.HandleFunc("/decoder", decodeHandler)
-	http.HandleFunc("/encoder", encodeHandler)
+	// Register handlers
+	mux.HandleFunc("/", indexHandler)
+	mux.HandleFunc("/decoder", decodeHandler)
+	mux.HandleFunc("/encoder", encodeHandler)
 
-	log.Println("Server running on http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	// Wrap with logging middleware
+	loggedMux := loggingMiddleware(mux)
+
+		// Configure the HTTP server with timeouts
+	server := &http.Server{
+		Addr:         ":8080",
+		Handler:      loggedMux, 
+		ReadTimeout:  5 * time.Second,
+		WriteTimeout: 10 * time.Second,
+		IdleTimeout:  15 * time.Second,
+	}
+
+	log.Println("Server running at http://localhost:8080")
+	log.Fatal(server.ListenAndServe())
 }
