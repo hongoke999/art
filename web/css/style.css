@@ -149,3 +149,19 @@ select,
   margin-top: 40px;
   text-align: center;
 }
+
+.error-container {
+  width: 800px;
+  height: 700px;
+  color: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+}
+
+.go-back a {
+  font-size: 15px;
+  color: #474747;
+  text-decoration: none;
+}
