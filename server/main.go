@@ -104,7 +104,7 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
     w.WriteHeader(http.StatusMethodNotAllowed)
-		tmpl.Execute(w, TemplateData{StatusMessage: "Method Not Allowed", Year: time.Now().Year()})
+		tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
 		return
 	}
 
@@ -160,7 +160,7 @@ func encodeHandler(w http.ResponseWriter, r *http.Request) {
 		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
     w.WriteHeader(http.StatusMethodNotAllowed)
-		tmpl.Execute(w, TemplateData{StatusMessage: "Method Not Allowed", Year: time.Now().Year()})
+		tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
 		return
 	}
 
