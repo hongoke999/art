@@ -247,13 +247,16 @@ a {
 
   .editor-container,
   .output-box {
-    height: 22vh;
+    height: 36vh;
   }
 
-  button,
+  .generate {
+    width: 30%;
+  }
+
   select,
   .reset {
-    width: 80%;
+    width: 25%;
     padding: 0.6rem;
     font-size: 0.9rem;
   }
