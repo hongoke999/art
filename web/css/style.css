@@ -6,6 +6,7 @@ body {
   background-size: cover;
   font-family: 'Source Code Pro', sans-serif;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
@@ -39,6 +40,8 @@ body {
   border-radius: 0.5rem;
   text-align: center;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Title & Subtitle */
@@ -161,13 +164,14 @@ select,
 
 /* Footer */
 .footer {
-  margin-top: 1rem;
   text-shadow: 0.125rem 0.125rem 0.25rem rgba(150, 107, 53, 0.5);
+  z-index: 2;
 }
 
 .footer-text {
   margin: 0.125rem;
   padding-top: 0.125rem;
+  text-align: center;
 }
 
 .statuscode {
@@ -282,24 +286,38 @@ a {
 
   .editor-container,
   .output-box {
-    height: 18vh;
+    height: 22vh;
     font-size: 0.8rem;
+  }
+
+  .editor {
+    height: 18vh;
   }
 
   .buttons {
     flex-direction: column;
     align-items: center;
+    margin-top: 80%;
   }
 
-  button,
+  .generate,
   select,
   .reset {
-    width: 100%;
+    width: 90%;
     padding: 0.5rem;
     font-size: 0.8rem;
+    box-sizing: border-box;
+  }
+
+  select {
+    text-indent: 0rem;
   }
 
   .error-container {
     font-size: 1.5rem;
+  }
+
+  .footer {
+    margin-top: 12rem;
   }
 }

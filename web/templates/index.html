@@ -35,11 +35,12 @@
       <!-- Output Box -->
       <div class="output-box">{{if .Result}}<div>{{.Result}}</div><div class="statuscode">{{.StatusCode}}</div>{{else if .StatusMessage}}<span class="error">{{.StatusMessage}}</span>{{end}}
       </div>
-      <div class="footer">
-        <p class="footer-text">
-          © {{.Year}} ASCII Art Decoder. All rights reserved
-        </p>
-      </div>
+    </div>
+    <!-- Footer -->
+    <div class="footer">
+      <p class="footer-text">
+        © {{.Year}} ASCII Art Decoder. All rights reserved
+      </p>
     </div>
   </body>
 </html>
