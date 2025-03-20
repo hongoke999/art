@@ -68,7 +68,16 @@ body {
   box-sizing: border-box;
 }
 
-.editor,
+.editor {
+  padding: 0.5rem;
+  width: 100%;
+  height: 26vh;
+  overflow: auto;
+  white-space: nowrap;
+  box-sizing: border-box;
+  text-align: left;
+}
+
 .output-box {
   padding: 0.5rem;
   width: 100%;
@@ -164,6 +173,7 @@ select,
 .statuscode {
   margin-top: 2.5rem;
   text-align: center;
+  font-size: 0.8rem;
 }
 
 /* Error Container */
@@ -184,6 +194,10 @@ a {
   text-decoration: none;
 }
 
+.error {
+  font-size: 1rem;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 1024px) {
   .container {
@@ -201,15 +215,20 @@ a {
 
   .editor-container,
   .output-box {
-    height: 25vh;
+    height: 36vh;
   }
 
   .buttons {
-    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  select,
+  .reset {
+    width: 8rem;
   }
 
   .generate {
-    width: 100%;
+    width: 50%;
   }
 
   .error-container {
