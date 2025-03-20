@@ -4,13 +4,14 @@
 body {
   background: url('../images/art-background.jpg') no-repeat center center fixed;
   background-size: cover;
+  font-family: 'Source Code Pro', sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   margin: 0;
-  padding: 20px;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -19,58 +20,59 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0.7) 85%,
     rgba(253, 251, 251, 1)
   );
-  pointer-events: none; /* Ensures it does not interfere with interactions */
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Container */
 .container {
   max-width: 90%;
-  width: 800px;
+  width: 50rem; /* 800px equivalent */
   background: transparent;
-  padding: 20px;
-  border-radius: 8px;
+  padding: 1rem;
+  border-radius: 0.5rem;
   text-align: center;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Title & Subtitle */
 .title {
-  font-size: 28px;
-  margin-bottom: 5px;
-  text-shadow: 2px 2px 4px rgba(150, 107, 53, 0.5);
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+  text-shadow: 0.125rem 0.125rem 0.25rem rgba(150, 107, 53, 0.5);
 }
 
 .subtitle {
   color: #666;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
-  margin-bottom: 15px;
+  margin-bottom: 1rem;
 }
 
 /* Input Box */
 .editor-container {
   background-color: white;
   width: 100%;
-  height: 300px;
-  padding: 10px;
-  border: 2px solid #ccc;
-  border-radius: 10px;
-  font-size: 14px;
+  height: 36vh;
+  padding: 1rem;
+  border: 0.125rem solid #ccc;
+  border-radius: 0.625rem;
+  font-size: 1rem;
   resize: none;
   box-sizing: border-box;
 }
 
 .editor,
 .output-box {
-  padding: 5px;
+  padding: 0.5rem;
   width: 100%;
-  height: 250px;
+  height: 26vh;
   overflow-x: hidden;
   overflow-y: auto;
   word-wrap: break-word;
@@ -89,10 +91,10 @@ textarea {
 /* Buttons */
 .buttons {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.7rem;
 }
 
 button:active,
@@ -104,10 +106,10 @@ button,
 select,
 .reset {
   font-family: 'Source Code Pro';
-  padding: 10px 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 25px;
-  font-size: 14px;
+  padding: 0.7rem 1rem;
+  border: 0.063rem solid #e0e0e0;
+  border-radius: 1.5rem;
+  font-size: 1rem;
   cursor: pointer;
   background-color: white;
 }
@@ -118,122 +120,148 @@ button:hover,
 }
 
 .reset {
-  padding: 10px 0;
+  padding: 0.7rem 0;
 }
 
 select {
-  text-indent: -15px;
+  text-indent: -0.5rem;
   text-align: center;
 }
 
 select,
 .reset {
-  width: 140px;
+  width: 9.5rem;
 }
 
 .generate {
-  width: 100%;
-  max-width: 400px;
+  width: 25rem;
 }
 
 /* Output Box */
 .output-box {
   width: 100%;
-  height: 300px;
-  padding: 15px 20px;
+  height: 40vh;
+  padding: 1.25rem 1.5rem;
   background: black;
   color: rgb(8, 247, 8);
-  border-radius: 10px;
-  margin-top: 20px;
-  font-size: 12px;
+  border-radius: 0.625rem;
+  margin-top: 1.25rem;
+  font-size: 0.6rem;
   line-height: 1.5;
 }
 
 /* Footer */
 .footer {
-  margin-top: 20px;
-  text-shadow: 2px 2px 4px rgba(150, 107, 53, 0.5);
+  margin-top: 1rem;
+  text-shadow: 0.125rem 0.125rem 0.25rem rgba(150, 107, 53, 0.5);
 }
 
 .footer-text {
-  margin: 2px;
-  padding-top: 2px;
+  margin: 0.125rem;
+  padding-top: 0.125rem;
 }
 
 .statuscode {
-  margin-top: 40px;
+  margin-top: 2.5rem;
   text-align: center;
 }
 
-/* Error Message Container */
+/* Error Container */
 .error-container {
   max-width: 90%;
-  width: 800px;
-  height: auto;
+  width: 50rem;
+  height: 76vh;
   color: #ccc;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 30px;
-  text-align: center;
-  padding: 20px;
-  box-sizing: border-box;
+  font-size: 2.5rem;
 }
 
 a {
-  font-size: 14px;
+  font-size: 1rem;
   color: #474747;
   text-decoration: none;
 }
 
-/* Responsive Design */
+/* Responsive Adjustments */
 @media (max-width: 1024px) {
   .container {
     width: 90%;
+    padding: 1.5rem;
   }
 
   .title {
-    font-size: 26px;
+    font-size: 1.8rem;
   }
 
   .subtitle {
-    font-size: 14px;
+    font-size: 1.1rem;
   }
 
-  .editor-container {
-    height: 280px;
-  }
-
+  .editor-container,
   .output-box {
-    height: 280px;
+    height: 25vh;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .generate {
+    width: 100%;
+  }
+
+  .error-container {
+    font-size: 2rem;
   }
 }
 
 @media (max-width: 768px) {
-  body {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .container {
-    width: 100%;
-    padding: 15px;
-  }
-
   .title {
-    font-size: 24px;
+    font-size: 1.6rem;
   }
 
   .subtitle {
-    font-size: 14px;
+    font-size: 1rem;
   }
 
-  .editor-container {
-    height: 250px;
-  }
-
+  .editor-container,
   .output-box {
-    height: 250px;
+    height: 22vh;
+  }
+
+  button,
+  select,
+  .reset {
+    width: 80%;
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .error-container {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .editor-container,
+  .output-box {
+    height: 18vh;
+    font-size: 0.8rem;
   }
 
   .buttons {
@@ -245,44 +273,11 @@ a {
   select,
   .reset {
     width: 100%;
-    max-width: 250px;
+    padding: 0.5rem;
+    font-size: 0.8rem;
   }
 
   .error-container {
-    font-size: 24px;
-  }
-}
-
-@media (max-width: 480px) {
-  .title {
-    font-size: 22px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-  }
-
-  .editor-container {
-    height: 220px;
-  }
-
-  .output-box {
-    height: 220px;
-  }
-
-  .buttons {
-    flex-direction: column;
-  }
-
-  button,
-  select,
-  .reset {
-    width: 100%;
-    max-width: 200px;
-    font-size: 12px;
-  }
-
-  .error-container {
-    font-size: 20px;
+    font-size: 1.5rem;
   }
 }
