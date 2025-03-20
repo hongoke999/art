@@ -190,7 +190,7 @@ func encodeHandler(w http.ResponseWriter, r *http.Request) {
 		Content: decodedText,
 		Result:  encodedOutput,
 		Year:    time.Now().Year(),
-		StatusCode: fmt.Sprintf("HTTP %d", http.StatusAccepted),
+		StatusCode: fmt.Sprintf("HTTP %d - Success!", http.StatusAccepted),
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")

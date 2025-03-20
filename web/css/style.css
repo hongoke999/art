@@ -34,7 +34,7 @@ body {
 /* Container */
 .container {
   max-width: 90%;
-  width: 50rem; /* 800px equivalent */
+  width: 50rem;
   background: transparent;
   padding: 1rem;
   border-radius: 0.5rem;
@@ -58,40 +58,41 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Input Box */
-.editor-container {
-  background-color: white;
+/* Input & Output Boxes */
+.editor-container,
+.output-box {
   width: 100%;
-  height: 36vh;
   padding: 1rem;
   border: 0.125rem solid #ccc;
   border-radius: 0.625rem;
-  font-size: 1rem;
-  resize: none;
   box-sizing: border-box;
+  text-align: left;
+}
+
+.editor-container {
+  background-color: white;
+  height: 36vh;
+}
+
+.output-box {
+  height: 40vh;
+  background: black;
+  color: rgb(8, 247, 8);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  margin-top: 1.25rem;
 }
 
 .editor {
-  padding: 0.5rem;
+  padding: 0.125rem;
   width: 100%;
   height: 26vh;
   overflow: auto;
   white-space: nowrap;
-  box-sizing: border-box;
-  text-align: left;
-}
-
-.output-box {
-  padding: 0.5rem;
-  width: 100%;
-  height: 26vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  white-space: pre-wrap;
-  box-sizing: border-box;
-  text-align: left;
 }
 
 textarea {
@@ -107,11 +108,6 @@ textarea {
   justify-content: center;
   gap: 1rem;
   margin-top: 0.7rem;
-}
-
-button:active,
-.reset:active {
-  transform: scale(0.95);
 }
 
 button,
@@ -131,35 +127,27 @@ button:hover,
   background-color: #dbdfd3;
 }
 
-.reset {
-  padding: 0.7rem 0;
+button:active,
+.reset:active {
+  transform: scale(0.95);
 }
 
-select {
-  text-indent: -0.5rem;
+.select,
+.reset {
   text-align: center;
 }
 
-select,
+.select {
+  width: 9.5rem;
+}
+
 .reset {
+  padding: 0.7rem 0;
   width: 9.5rem;
 }
 
 .generate {
   width: 25rem;
-}
-
-/* Output Box */
-.output-box {
-  width: 100%;
-  height: 40vh;
-  padding: 1.25rem 1.5rem;
-  background: black;
-  color: rgb(8, 247, 8);
-  border-radius: 0.625rem;
-  margin-top: 1.25rem;
-  font-size: 0.6rem;
-  line-height: 1.5;
 }
 
 /* Footer */
@@ -174,12 +162,6 @@ select,
   text-align: center;
 }
 
-.statuscode {
-  margin-top: 2.5rem;
-  text-align: center;
-  font-size: 0.8rem;
-}
-
 /* Error Container */
 .error-container {
   max-width: 90%;
@@ -192,14 +174,21 @@ select,
   font-size: 2.5rem;
 }
 
+.error {
+  font-size: 1rem;
+}
+
 a {
   font-size: 1rem;
   color: #474747;
   text-decoration: none;
 }
 
-.error {
-  font-size: 1rem;
+/* Status Code */
+.statuscode {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.8rem;
 }
 
 /* Responsive Adjustments */
@@ -226,16 +215,17 @@ a {
     justify-content: space-between;
   }
 
-  select,
-  .reset {
-    width: 8rem;
-  }
-
   .generate {
     width: 50%;
   }
 
+  .select,
+  .reset {
+    width: 8rem;
+  }
+
   .error-container {
+    height: 72vh;
     font-size: 2rem;
   }
 }
@@ -252,13 +242,14 @@ a {
   .editor-container,
   .output-box {
     height: 36vh;
+    font-size: 0.5rem;
   }
 
   .generate {
     width: 30%;
   }
 
-  select,
+  .select,
   .reset {
     width: 25%;
     padding: 0.6rem;
@@ -287,7 +278,11 @@ a {
   .editor-container,
   .output-box {
     height: 22vh;
-    font-size: 0.8rem;
+    font-size: 0.3rem;
+  }
+
+  .error {
+    font-size: 0.7rem;
   }
 
   .editor {
@@ -297,11 +292,11 @@ a {
   .buttons {
     flex-direction: column;
     align-items: center;
-    margin-top: 80%;
+    margin-top: 85%;
   }
 
   .generate,
-  select,
+  .select,
   .reset {
     width: 90%;
     padding: 0.5rem;
@@ -309,15 +304,13 @@ a {
     box-sizing: border-box;
   }
 
-  select {
-    text-indent: 0rem;
-  }
-
   .error-container {
+    height: 44vh;
     font-size: 1.5rem;
   }
 
   .footer {
-    margin-top: 12rem;
+    margin-top: 60%;
+    font-size: 0.8rem;
   }
 }
