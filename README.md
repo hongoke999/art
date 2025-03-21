@@ -38,7 +38,7 @@ $ go run server/main.go
 The server will start, and you can access the interface in your browser at:
 
 ```
-http://localhost:8080
+Server running at http://localhost:8080
 ```
 
 ## **📂 Project Structure**
@@ -69,11 +69,17 @@ art-decoder/
 - Response: **202 Accepted** if successful.
 - Response: **400 Bad Request** if input is malformed.
 
+### **POST /encoder**
+
+- Accepts decoded artwork and returns the encoded text.
+- Response: **202 Accepted** if successful.
+- Response: **400 Bad Request** if input is malformed.
+
 ## **🎨 User Interface**
 
-- **Text Input:** Artists can enter encoded text.
-- **"Generate" Button:** Sends the input to the server for decoding.
-- **Result Display:** Shows the decoded artwork.
+- **Text Input:** Artists can enter encoded text for decoding or decoded artwork for encoding.
+- **"Generate" Button:** Sends the input to the server for processing (decoding or encoding).
+- **Result Display:** Shows the decoded artwork or encoded text based on the operation.
 - **Response Status Display:** Indicates success or error messages.
 
 ## **🎨 UI & Styling**
@@ -83,7 +89,7 @@ art-decoder/
 
 ## **🔧 Optional Features**
 
-- **Encoder Support:** Add encoding functionality powered by the server.
+- **Encoder Support:** Added encoding functionality powered by the server.
 
 ## **📌 Roadmap**
 
