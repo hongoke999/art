@@ -255,19 +255,3 @@ func main() {
 	log.Println("Server running at http://localhost:8080")
 	log.Fatal(server.ListenAndServe())
 }
-
-
-		// var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
-		// w.Header().Set("Content-Type", "text/html; charset=utf-8")
-    // w.WriteHeader(http.StatusNotFound)
-		// tmpl.Execute(w, TemplateData{StatusMessage: "404 - Page Not Found", Year: time.Now().Year()})
-
-		// var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
-		// w.Header().Set("Content-Type", "text/html; charset=utf-8")
-    // w.WriteHeader(http.StatusMethodNotAllowed)
-		// tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
-
-		// var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
-		// w.Header().Set("Content-Type", "text/html; charset=utf-8")
-    // w.WriteHeader(http.StatusMethodNotAllowed)
-		// tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
