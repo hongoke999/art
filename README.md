@@ -51,7 +51,7 @@ art-decoder/
     │── decoded/       # Files to be decoded.
     │── encoded/       # Files to be encoded.
 │── ioutils/           # Helper functions.
-│── server/            # Includes main.go, the web interface entry point.
+│── server/            # Include main.go, the web interface entry point.
 │── tests/             # Unit tests.
 │── README.md          # Project documentation.
 ```
