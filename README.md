@@ -26,7 +26,7 @@ _A web interface for the shapes-decoder project, allowing artists to easily deco
 
 ```sh
 $ git clone https://gitea.koodsisu.fi/chakahongoke/art.git
-$ cd art-interface
+$ cd art
 ```
 
 ### **Running the Server**
