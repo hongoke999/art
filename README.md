@@ -41,6 +41,21 @@ The server will start, and you can access the interface in your browser at:
 http://localhost:8080
 ```
 
+## **📂 Project Structure**
+
+```
+art-decoder/
+│── cmd/               # Core logic (encoding, decoding).
+│── console            # Includes main.go, the CLI entry point, and its README file.
+│── inputs/            # Contains data to be encoded or decoded.
+    │── decoded/       # Files to be decoded.
+    │── encoded/       # Files to be encoded.
+│── ioutils/           # Helper functions.
+│── server/            # Includes main.go, the web interface entry point.
+│── tests/             # Unit tests.
+│── README.md          # Project documentation.
+```
+
 ## **🔗 HTTP Endpoints**
 
 ### **GET /**
