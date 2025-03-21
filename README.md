@@ -1,139 +1,79 @@
-# **art-decoder** 🎨🔠
+# **art-interface** 🎨🖥️
 
-_A command-line tool for encoding and decoding art data into text-based representations._
+_A web interface for the shapes-decoder project, allowing artists to easily decode encoded text-based art._
 
 ## **📜 Overview**
 
-`art-decoder` is a command-line tool written in **Go** that converts encoded art data into text-based art. It provides an efficient way to generate large text-based images while minimizing manual repetition. The tool supports both decoding and encoding functionalities, allowing users to expand shorthand descriptions into full text-based images and compress existing text art into a compact format.
+`art-interface` is a web-based application written in **Go**, designed to provide an intuitive and user-friendly interface for artists to decode encoded text-based art. It extends the functionality of the `shapes-decoder` project by offering a visually appealing frontend, eliminating the need for command-line interactions.
 
 ## **🚀 Features**
 
-- **Decoder:** Expands shorthand character sequences into full text-based representations.
-- **Encoder:** Converts text-based images into a compressed format for easy reuse.
-- **Multi-line Support:** Allows encoding and decoding of multi-line ASCII art.
-- **Error Handling:** Detects and reports malformed input structures.
-- **CLI-Friendly:** Works seamlessly as a command-line utility with simple arguments.
+- **Web-Based Interface:** Easily input encoded text and view decoded artwork in a browser.
+- **Go-Powered Backend:** Handles decoding requests efficiently.
+- **User-Friendly Design:** Minimalist and artistic UI for a seamless experience.
+- **HTTP Endpoints:** Supports GET and POST requests for interaction.
+- **Error Handling:** Provides feedback on malformed inputs.
+- **Expandable Functionality:** Optionally includes an encoder for text-based art.
 
-## **🛠 Usage**
+## **🛠 Installation & Setup**
 
-### **Decoding Art**
+### **Prerequisites**
 
-To decode a single line encoded text:
+- Go (latest version recommended)
+- A web browser (Chrome, Firefox, Edge, etc.)
 
-```sh
-$ go run . "ABC[10 D]EFG"
-```
-
-To decode a single line encoded text to multi line output:
+### **Cloning the Repository**
 
 ```sh
-$ go run . "ABC[10 D]\nEFG"
+$ git clone https://gitea.koodsisu.fi/chakahongoke/art.git
+$ cd art-interface
 ```
 
-To decode a multi line encoded text to text-based art:
-
-```
-$ go run . --multi-line
-
-Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:
-
-Enter encoded text to be converted to text art.
-
-[8  ]@|\[2 @]
-[7  ]-[2  ][4 @]
-[6  ]/7[3  ][4 @]
-[5  ]/[4  ][6 @]
-[5  ]\-' [8 @]`-[15 _]
-[6  ]-[9 @][13  ]/[4  ]\
- [7 _]/[4  ]/_[7  ][6 _]/[6  ]|[10 _]-
-/,[10 _]/[2  ]`-.[3 _]/,[13 _][10 -]_)
-
-^Z
-```
-
-To decode encoded data from a text file to text-based art:
+### **Running the Server**
 
 ```sh
-$ go run . "inputs/lions.encoded.txt"
+$ go run server/main.go
 ```
 
-### **Encoding Art**
-
-To encode a single line text to a compressed format:
-
-```sh
-$ go run . "#####-_-_-_-_-_-#####" --encode
-```
-
-To encode a single line text to a multi line compressed format:
-
-```sh
-$ go run . "#####-_-_-\n_-_-_-#####" --encode
-```
-
-To encode multi line art to a compressed format:
+The server will start, and you can access the interface in your browser at:
 
 ```
-$ go run . --multi-line --encode
-
-Ctrl+D <linux or macOS> - OR - Ctrl+Z Enter <Windows> to finish:
-
-Enter text art to be encoded.
-
-        @|\@@
-       -  @@@@
-      /7   @@@@
-     /    @@@@@@
-     \-' @@@@@@@@`-_______________
-      -@@@@@@@@@             /    \
- _______/    /_       ______/      |__________-
-/,__________/  `-.___/,_____________----------_)
-
-^Z
+http://localhost:8080
 ```
 
-To encode art from a text file to a compressed format:
+## **🔗 HTTP Endpoints**
 
-```sh
-$ go run . "inputs/cats.art.txt" --encode
-```
+### **GET /**
 
-## **❓ Help**
+- Returns the main page of the web interface.
+- Response: **200 OK**
 
-```sh
-go run .
-```
+### **POST /decoder**
 
-or
+- Accepts encoded text and returns the decoded artwork.
+- Response: **202 Accepted** if successful.
+- Response: **400 Bad Request** if input is malformed.
 
-```sh
-go run . -h
-```
+## **🎨 User Interface**
 
-## **📂 Project Structure**
+- **Text Input:** Artists can enter encoded text.
+- **"Generate" Button:** Sends the input to the server for decoding.
+- **Result Display:** Shows the decoded artwork.
+- **Response Status Display:** Indicates success or error messages.
 
-```
-art-decoder/
-│── cmd/               # Core logic (encoding, decoding)
-│── inputs/            # Contains data to be encoded or decoded
-    │── decoded/       # Files to be decoded
-    │── encoded/       # Files to be encoded
-│── ioutils/           # Helper functions
-│── tests/             # Unit tests
-│── main.go            # Entry point
-│── README.md          # Project documentation
-```
+## **🎨 UI & Styling**
 
-## **🧪 Testing**
+- Styled with **CSS** to enhance the user experience.
+- Uses a visually appealing font and color scheme for artists.
 
-Run unit tests using:
+## **🔧 Optional Features**
 
-```sh
-go test art-decoder/tests
-```
+- **Encoder Support:** Add encoding functionality powered by the server.
 
 ## **📌 Roadmap**
 
-- [ ] Improve support for complex art encoding
-- [ ] Implement additional encoding formats
-- [ ] Add color and metadata support
+- [ ] Improve UI/UX with more customization options.
+- [ ] Implement an optional encoder feature.
+- [ ] Add support for file-based decoding.
+
+Enjoy creating text-based art with `art-interface`! 🎨✨
