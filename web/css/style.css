@@ -80,11 +80,15 @@ body {
   color: rgb(8, 247, 8);
   padding: 1.25rem 1.5rem;
   font-size: 0.6rem;
-  line-height: 1.5;
   overflow-y: auto;
   overflow-wrap: break-word;
   white-space: pre-wrap;
   margin-top: 1.25rem;
+}
+
+.output-box,
+.editor {
+  line-height: 1.5;
 }
 
 .editor {
@@ -176,6 +180,8 @@ button:active,
 
 .error {
   font-size: 1rem;
+  color: #d0342d;
+  font-weight: bold;
 }
 
 a {
@@ -242,6 +248,10 @@ a {
   .editor-container,
   .output-box {
     height: 36vh;
+  }
+
+  .output-box,
+  .editor {
     font-size: 0.5rem;
   }
 
@@ -287,6 +297,7 @@ a {
 
   .editor {
     height: 18vh;
+    font-size: 0.3rem;
   }
 
   .buttons {

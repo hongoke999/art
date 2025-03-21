@@ -7,8 +7,6 @@ import (
 	"log"
 	"net/http"
 	"strconv"
-
-	// "strconv"
 	"time"
 )
 
@@ -90,21 +88,12 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 
 // Custom 404 handler
 func notFoundHandler(w http.ResponseWriter) {
-    // w.Header().Set("Content-Type", "text/plain")
-    // fmt.Fprint(w, "404 - Page Not Found")
-		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-    w.WriteHeader(http.StatusNotFound)
-		tmpl.Execute(w, TemplateData{StatusMessage: "404 - Page Not Found", Year: time.Now().Year()})
+	executeTemplate(w, "404 - Page Not Found", http.StatusNotFound)
 }
 
 func decodeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		// http.Error(w, "Invalid request method", http.StatusMethodNotAllowed)
-		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-    w.WriteHeader(http.StatusMethodNotAllowed)
-		tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
+		executeTemplate(w, "405 - Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -116,7 +105,6 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 
 	encodedText := r.FormValue("content")
 	if encodedText == "" {
-		// http.Error(w, "Input text is required", http.StatusBadRequest)
 		w.WriteHeader(http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - Input is required", Year: time.Now().Year()})
 		return
@@ -124,7 +112,6 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 
 	decodedText, err := decodeArt(encodedText)
 	if err != nil {
-		// http.Error(w, "Decoding failed: "+err.Error(), http.StatusBadRequest)
 		w.WriteHeader(http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{Content: encodedText, StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error(), Year: time.Now().Year()})
 		return
@@ -156,11 +143,7 @@ func decodeArt(encoded string) (string, error) {
 
 func encodeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		// http.Error(w, `{"error": "Invalid request method"}`, http.StatusMethodNotAllowed)
-		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-    w.WriteHeader(http.StatusMethodNotAllowed)
-		tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
+		executeTemplate(w, "405 - Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -172,7 +155,6 @@ func encodeHandler(w http.ResponseWriter, r *http.Request) {
 
 	decodedText := r.FormValue("content")
 	if decodedText == "" {
-		// http.Error(w, "Input text is required", http.StatusBadRequest)
 		w.WriteHeader(http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - Input is required", Year: time.Now().Year()})
 		return
@@ -180,7 +162,6 @@ func encodeHandler(w http.ResponseWriter, r *http.Request) {
 
 	encodedOutput, err := encodeArt(decodedText)
 	if err != nil {
-		// http.Error(w, "Encoding failed: "+err.Error(), http.StatusBadRequest)
 		w.WriteHeader(http.StatusBadRequest)
 		tmpl.Execute(w, TemplateData{Content: decodedText, StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + err.Error(), Year: time.Now().Year()})
 		return
@@ -208,6 +189,14 @@ func encodeArt(input string) (string, error) {
 		return "", fmt.Errorf("%w", err)
 	}
 	return encoded, nil
+}
+
+
+func executeTemplate(wr http.ResponseWriter, message string, statusCode int) {
+		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
+		wr.Header().Set("Content-Type", "text/html; charset=utf-8")
+    wr.WriteHeader(statusCode)
+		tmpl.Execute(wr, TemplateData{StatusMessage: message, Year: time.Now().Year()})
 }
 
 // ********************************** main ***************************************
@@ -240,3 +229,19 @@ func main() {
 	log.Println("Server running at http://localhost:8080")
 	log.Fatal(server.ListenAndServe())
 }
+
+
+		// var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
+		// w.Header().Set("Content-Type", "text/html; charset=utf-8")
+    // w.WriteHeader(http.StatusNotFound)
+		// tmpl.Execute(w, TemplateData{StatusMessage: "404 - Page Not Found", Year: time.Now().Year()})
+
+		// var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
+		// w.Header().Set("Content-Type", "text/html; charset=utf-8")
+    // w.WriteHeader(http.StatusMethodNotAllowed)
+		// tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
+
+		// var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))
+		// w.Header().Set("Content-Type", "text/html; charset=utf-8")
+    // w.WriteHeader(http.StatusMethodNotAllowed)
+		// tmpl.Execute(w, TemplateData{StatusMessage: "405 - Method Not Allowed", Year: time.Now().Year()})
