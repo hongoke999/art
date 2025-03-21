@@ -94,7 +94,6 @@ art-decoder/
 ## **📌 Roadmap**
 
 - [ ] Improve UI/UX with more customization options.
-- [ ] Implement an optional encoder feature.
 - [ ] Add support for file-based decoding.
 
 Enjoy creating text-based art with `art-interface`! 🎨✨
