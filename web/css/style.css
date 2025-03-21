@@ -313,6 +313,8 @@ a {
     padding: 0.5rem;
     font-size: 0.8rem;
     box-sizing: border-box;
+    background-color: #e4d9cc;
+    border: 0.063rem solid #b9b9b9;
   }
 
   .error-container {
