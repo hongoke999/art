@@ -120,11 +120,11 @@ func validateBrackets(line string, lineCount int) error {
 			stack--
 		}
 		if stack < 0 {
-			return fmt.Errorf("unbalanced brackets \"[\" on line %v - %v", lineCount, line )
+			return fmt.Errorf("unbalanced brackets \"[\" on [line %v] -> %v", lineCount, line )
 		}
 	}
 	if stack != 0 {
-		return fmt.Errorf("unbalanced brackets \"]\" on line %v - %v", lineCount, line)
+		return fmt.Errorf("unbalanced brackets \"]\" on [line %v] -> %v", lineCount, line)
 	}
 	return nil
 }
