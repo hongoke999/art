@@ -72,10 +72,21 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	input := r.FormValue("content")
+
+	if r.URL.Path == "/" && r.Method == http.MethodPost && input == "" {
+		errorMessage(w, input, "Input is required. Please select either decode or encode operation.")
+		return
+	}
+	
+	if r.URL.Path == "/" && r.Method == http.MethodPost && input != "" {
+		errorMessage(w, input, "Please select either decode or encode operation.")
+		return
+	}
+
 	// template for the main page
 	data := TemplateData{
 		Year: time.Now().Year(),
-		DefaultAction: "/decoder",
 	}
 
 	// Execute the template
@@ -109,6 +120,11 @@ func decodeHandler(w http.ResponseWriter, r *http.Request) {
 		tmpl.Execute(w, TemplateData{StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - Input is required", Year: time.Now().Year()})
 		return
 	}
+
+	if r.FormValue("action") == "select" {
+		errorMessage(w, encodedText, "Please select either decode or encode operation.")
+		return
+	} 
 
 	decodedText, err := decodeArt(encodedText)
 	if err != nil {
@@ -160,6 +176,11 @@ func encodeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if r.FormValue("action") == "select" {
+		errorMessage(w, decodedText, "Please select either decode or encode operation.")
+		return
+	} 
+
 	encodedOutput, err := encodeArt(decodedText)
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
@@ -191,6 +212,11 @@ func encodeArt(input string) (string, error) {
 	return encoded, nil
 }
 
+
+func errorMessage(wr http.ResponseWriter, input, msg string) {
+	wr.WriteHeader(http.StatusBadRequest)
+	tmpl.Execute(wr, TemplateData{Content: input, StatusMessage: "HTTP" + strconv.Itoa(http.StatusBadRequest) + " - " + msg, Year: time.Now().Year()})
+}
 
 func executeTemplate(wr http.ResponseWriter, message string, statusCode int) {
 		var tmpl = template.Must(template.ParseFiles("web/templates/error.html"))

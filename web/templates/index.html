@@ -23,6 +23,7 @@
           <!-- Button Controls -->
           <div class="buttons">
               <select name="action" class="select" onchange="this.form.action=this.value">
+                  <option value="select" selected>Select</option>
                   <option value="/decoder" {{if eq .DefaultAction "/decoder"}}selected{{end}}>Decode</option>
                   <option value="/encoder" {{if eq .DefaultAction "/encoder"}}selected{{end}}>Encode</option>
               </select>
