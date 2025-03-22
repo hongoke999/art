@@ -70,6 +70,7 @@ body {
 }
 
 .editor-container {
+  position: relative;
   background-color: white;
   height: 36vh;
 }
@@ -107,11 +108,15 @@ textarea {
 
 /* Buttons */
 .buttons {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
-  margin-top: 0.7rem;
+  width: 100%;
 }
 
 button,
