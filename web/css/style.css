@@ -95,8 +95,8 @@ body {
   padding: 0.125rem;
   width: 100%;
   height: 26vh;
-  overflow: auto;
-  white-space: nowrap;
+  overflow-y: auto;
+  white-space: wrap;
 }
 
 textarea {
@@ -194,6 +194,7 @@ a {
   margin-top: 2.5rem;
   text-align: center;
   font-size: 0.8rem;
+  margin-bottom: 2.5rem;
 }
 
 /* Responsive Adjustments */

@@ -87,6 +87,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	// template for the main page
 	data := TemplateData{
 		Year: time.Now().Year(),
+		StatusCode: fmt.Sprintf("HTTP" + strconv.Itoa(http.StatusOK) + " - OK"),
 	}
 
 	// Execute the template

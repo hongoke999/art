@@ -34,7 +34,7 @@
       </form>
 
       <!-- Output Box -->
-      <div class="output-box">{{if .Result}}<div>{{.Result}}</div><div class="statuscode">{{.StatusCode}}</div>{{else if .StatusMessage}}<span class="error">{{.StatusMessage}}</span>{{end}}
+      <div class="output-box"><div class="statuscode">{{.StatusCode}}</div>{{if .Result}}<div>{{.Result}}</div>{{else if .StatusMessage}}<span class="error">{{.StatusMessage}}</span>{{end}}
       </div>
     </div>
     <!-- Footer -->
